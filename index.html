@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yekbun - Future-Oriented Digital Engagement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="font-body bg-white text-gray-900 min-h-screen"
+    x-data="yekbunApp()">
+
+    <!-- Background Effects -->
+    <div class="floating-shape floating-shape-1"></div>
+    <div class="floating-shape floating-shape-2"></div>
+    <div class="floating-shape floating-shape-3"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 header-nav" x-data="{ scrolled: false }" 
+            @scroll.window="scrolled = window.scrollY > 20" 
+            :class="{ 'scrolled': scrolled }">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="logo-container flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-primary-gradient rounded-xl flex items-center justify-center animate-glow shadow-lg group-hover:shadow-xl">
+                        <i class="fas fa-rocket text-white text-lg"></i>
+                    </div>
+                    <span class="font-body text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Yekbun</span>
+                </a>
+
+                <!-- Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#pricing" class="font-body nav-link font-medium whitespace-nowrap" style="color: #141D38;">Pricing</a>
+                    
+                    <a href="#" @click.prevent="showChargeModal = true" class="font-body nav-link font-medium whitespace-nowrap" style="color: #141D38;">
+                        Charge Zer
+                    </a>
+                    
+                    <a href="#" @click.prevent="showUpgradeModal = true" class="font-body nav-link font-medium whitespace-nowrap" style="color: #141D38;">
+                        Upgrade Account
+                    </a>
+
+                    <template x-if="!user.isLoggedIn">
+                        <a href="#" @click.prevent="showLoginModal = true" class="font-body nav-link font-medium whitespace-nowrap" style="color: #141D38;">
+                            Login
+                        </a>
+                    </template>
+
+                    <template x-if="user.isLoggedIn">
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open"
+                                class="nav-button flex items-center space-x-2 px-4 py-2.5 glass-effect rounded-lg font-medium whitespace-nowrap relative z-10" style="color: #141D38;">
+                                <div class="w-8 h-8 bg-primary-gradient rounded-full flex items-center justify-center shadow-md">
+                                    <i class="fas fa-user text-sm text-white"></i>
+                                </div>
+                                <span x-text="user.email"></span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div x-show="open" @click.away="open = false" x-transition
+                                class="absolute top-14 right-0 bg-white backdrop-blur-md rounded-xl border border-gray-200 shadow-2xl min-w-[220px] py-2" style="box-shadow: 0 10px 40px rgba(20, 29, 56, 0.15);">
+                                <button @click="showUserDashboard = true; open = false"
+                                    class="block w-full text-left px-4 py-3 hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                    <i class="fas fa-tachometer-alt text-sm"></i>
+                                    <span>Dashboard</span>
+                                </button>
+                                <button @click="showChargeModal = true; open = false"
+                                    class="block w-full text-left px-4 py-3 hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                    <i class="fas fa-coins text-sm"></i>
+                                    <span>Charge Zer</span>
+                                </button>
+                                <button @click="showUpgradeModal = true; open = false"
+                                    class="block w-full text-left px-4 py-3 hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                    <i class="fas fa-arrow-up text-sm"></i>
+                                    <span>Upgrade Account</span>
+                                </button>
+                                <hr class="border-gray-200 my-2">
+                                <button @click="logout(); open = false"
+                                    class="block w-full text-left px-4 py-3 hover:bg-red-50 text-red-500 transition-colors flex items-center space-x-2">
+                                    <i class="fas fa-sign-out-alt text-sm"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <a href="#contact" class="font-body nav-link font-medium whitespace-nowrap" style="color: #141D38;">Contact Us</a>
+
+                    <!-- Language Selector (Icon Only - Last) -->
+                    <div class="relative ml-2" x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="language-btn w-11 h-11 glass-effect rounded-lg flex items-center justify-center shadow-md" style="color: #141D38;">
+                            <i class="fas fa-globe text-lg"></i>
+                        </button>
+                        <div x-show="open" @click.away="open = false" x-transition
+                            class="absolute top-14 right-0 bg-white backdrop-blur-md rounded-xl border border-gray-200 shadow-2xl min-w-[140px] py-2" style="box-shadow: 0 10px 40px rgba(20, 29, 56, 0.15);">
+                            <a @click="selectedLanguage = 'English'; open = false" href="#"
+                                class="block px-4 py-2.5 hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                <span class="text-sm">🇬🇧</span>
+                                <span>English</span>
+                            </a>
+                            <a @click="selectedLanguage = 'العربية'; open = false" href="#"
+                                class="block px-4 py-2.5 hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                <span class="text-sm">🇸🇦</span>
+                                <span>العربية</span>
+                            </a>
+                            <a @click="selectedLanguage = 'Français'; open = false" href="#"
+                                class="block px-4 py-2.5 hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                <span class="text-sm">🇫🇷</span>
+                                <span>Français</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn md:hidden p-2" style="color: #141D38;">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenuOpen" x-transition class="md:hidden mt-6 pb-4 space-y-3 border-t border-gray-200 pt-4">
+                <a href="#pricing" class="block py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center space-x-2" style="color: #141D38;">
+                    <i class="fas fa-tag text-sm"></i>
+                    <span>Pricing</span>
+                </a>
+                <a href="#" @click.prevent="showChargeModal = true; mobileMenuOpen = false"
+                    class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center space-x-2" style="color: #141D38;">
+                    <i class="fas fa-coins text-sm"></i>
+                    <span>Charge Zer</span>
+                </a>
+                <a href="#" @click.prevent="showUpgradeModal = true; mobileMenuOpen = false"
+                    class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center space-x-2" style="color: #141D38;">
+                    <i class="fas fa-arrow-up text-sm"></i>
+                    <span>Upgrade Account</span>
+                </a>
+                <template x-if="!user.isLoggedIn">
+                    <a href="#" @click.prevent="showLoginModal = true; mobileMenuOpen = false"
+                        class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center space-x-2" style="color: #141D38;">
+                        <i class="fas fa-sign-in-alt text-sm"></i>
+                        <span>Login</span>
+                    </a>
+                </template>
+                <template x-if="user.isLoggedIn">
+                    <a href="#" @click.prevent="showUserDashboard = true; mobileMenuOpen = false"
+                        class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center space-x-2" style="color: #141D38;">
+                        <i class="fas fa-tachometer-alt text-sm"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </template>
+                <a href="#contact" class="block py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center space-x-2" style="color: #141D38;">
+                    <i class="fas fa-envelope text-sm"></i>
+                    <span>Contact Us</span>
+                </a>
+                <!-- Language Selector (Mobile) -->
+                <div class="pt-3 border-t border-gray-200">
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="flex items-center justify-between w-full py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors font-medium" style="color: #141D38;">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-globe"></i>
+                                <span>Language</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs transition-transform" :class="{ 'rotate-180': open }"></i>
+                        </button>
+                        <div x-show="open" @click.away="open = false" x-transition class="mt-2 ml-4 space-y-1">
+                            <a @click="selectedLanguage = 'English'; open = false" href="#"
+                                class="block py-2.5 px-4 rounded-lg hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                <span>🇬🇧</span>
+                                <span>English</span>
+                            </a>
+                            <a @click="selectedLanguage = 'العربية'; open = false" href="#"
+                                class="block py-2.5 px-4 rounded-lg hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                <span>🇸🇦</span>
+                                <span>العربية</span>
+                            </a>
+                            <a @click="selectedLanguage = 'Français'; open = false" href="#"
+                                class="block py-2.5 px-4 rounded-lg hover:bg-gray-100 transition-colors flex items-center space-x-2" style="color: #141D38;">
+                                <span>🇫🇷</span>
+                                <span>Français</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="pt-44 pb-32 px-6 relative overflow-hidden">
+        <div class="container mx-auto">
+            <!-- Tag -->
+            <div class="text-center mb-4 animate-slide-up">
+                <span class="inline-block px-4 py-1.5 rounded-lg text-sm font-medium" style="background: rgba(20, 29, 56, 0.08); color: #141D38;">
+                    Phone Mobile
+                </span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-16 text-center animate-slide-up" style="color: #141D38;">
+                Present with <span class="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Seamless</span> Device Models
+            </h1>
+
+            <!-- Phone Mockups Container -->
+            <div class="relative flex items-center justify-center min-h-[500px] md:min-h-[600px]">
+                <!-- Left Stat Box -->
+                <div class="hero-stat-box hero-stat-left glass-effect rounded-2xl p-6 shadow-xl animate-slide-up">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                        250+
+                    </div>
+                    <p class="text-sm md:text-base" style="color: #6b7280;">
+                        Lorem ipsum dolor sit amet, conse
+                    </p>
+                </div>
+
+                <!-- Phone Mockups -->
+                <div class="hero-phones-container relative z-10">
+                    <!-- Left Phone (Behind) -->
+                    <div class="hero-phone hero-phone-left">
+                        <div class="hero-phone-frame">
+                            <div class="hero-phone-screen hero-phone-screen-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Center Phone (Main) -->
+                    <div class="hero-phone hero-phone-center">
+                        <div class="hero-phone-frame">
+                            <div class="hero-phone-screen hero-phone-screen-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Phone (Behind) -->
+                    <div class="hero-phone hero-phone-right">
+                        <div class="hero-phone-frame">
+                            <div class="hero-phone-screen hero-phone-screen-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Stat Box -->
+                <div class="hero-stat-box hero-stat-right glass-effect rounded-2xl p-6 shadow-xl animate-slide-up">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                        $600K
+                    </div>
+                    <p class="text-sm md:text-base" style="color: #6b7280;">
+                        Lorem ipsum dolor sit amet, consec
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Seamless User Experience -->
+    <section class="py-20 px-6" id="demo">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Mobile Mockups - Left Side -->
+                <div class="flex-1 flex items-center justify-center gap-4">
+                    <div class="mobile-mockup-container">
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="text-center p-4">
+                                            <h4 class="text-sm font-bold mb-2">Select Gender</h4>
+                                            <div class="space-y-2">
+                                                <div class="p-2 bg-white/20 rounded">I'm Female</div>
+                                                <div class="p-2 bg-white/20 rounded">I'm Male</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="text-center p-4">
+                                            <h4 class="text-sm font-bold mb-2">My Profile</h4>
+                                            <div class="w-16 h-16 bg-white/20 rounded-full mx-auto mb-2"></div>
+                                            <p class="text-xs">Alex Young</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="text-center p-4">
+                                            <h4 class="text-sm font-bold mb-2">Sharing</h4>
+                                            <div class="space-y-1">
+                                                <div class="p-1 bg-white/20 rounded text-xs">Share News</div>
+                                                <div class="p-1 bg-white/20 rounded text-xs">Share Image</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content - Right Side -->
+                <div class="flex-1">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6" style="color: #141D38;">
+                        Seamless User Experience Across All Features Of YekBûn
+                    </h2>
+                    <p class="text-lg mb-8 leading-relaxed" style="color: #6b7280;">
+                        YekBûn offers an intuitive design that makes navigation effortless. From quick setup to profile management and sharing features, everything is designed for simplicity and speed. Explore Kurdish culture, connect with communities, and share your moments within a unified, user-friendly platform.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-google-play text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">GET IT ON</p>
+                                <p>Google Play</p>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-apple text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">Download on the</p>
+                                <p>App Store</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Immersive Music Experience -->
+    <section class="py-20 px-6" style="background: #f8f9fa;">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                <!-- Mobile Mockups - Right Side -->
+                <div class="flex-1 flex items-center justify-center gap-4">
+                    <div class="mobile-mockup-container">
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="p-4">
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div class="w-full h-16 bg-white/20 rounded"></div>
+                                                <div class="w-full h-16 bg-white/20 rounded"></div>
+                                                <div class="w-full h-16 bg-white/20 rounded"></div>
+                                                <div class="w-full h-16 bg-white/20 rounded"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="text-center p-4">
+                                            <div class="w-20 h-20 bg-white/20 rounded-full mx-auto mb-2"></div>
+                                            <p class="text-xs mb-1">Artist Name</p>
+                                            <p class="text-xs">Song Title</p>
+                                            <div class="w-full h-1 bg-white/20 rounded mt-2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="p-4 space-y-2">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-10 h-10 bg-white/20 rounded"></div>
+                                                <div class="flex-1">
+                                                    <div class="h-2 bg-white/20 rounded mb-1"></div>
+                                                    <div class="h-2 bg-white/10 rounded w-2/3"></div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-10 h-10 bg-white/20 rounded"></div>
+                                                <div class="flex-1">
+                                                    <div class="h-2 bg-white/20 rounded mb-1"></div>
+                                                    <div class="h-2 bg-white/10 rounded w-2/3"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content - Left Side -->
+                <div class="flex-1">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6" style="color: #141D38;">
+                        Immersive Music Experience With YekBûn Sound Platform
+                    </h2>
+                    <p class="text-lg mb-8 leading-relaxed" style="color: #6b7280;">
+                        Discover and enjoy Kurdish music with YekBûn's built-in music player. Stream your favorite songs, create playlists, and follow artists. The elegant interface and smooth performance make music discovery a delightful experience, connecting you with Kurdish culture through sound.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-google-play text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">GET IT ON</p>
+                                <p>Google Play</p>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-apple text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">Download on the</p>
+                                <p>App Store</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Social Feed -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Mobile Mockup - Left Side (Single Large) -->
+                <div class="flex-1 flex items-center justify-center">
+                    <div class="mobile-mockup-large">
+                        <div class="mobile-screen-large">
+                            <div class="screen-placeholder">
+                                <div class="screen-content-placeholder p-4">
+                                    <div class="flex gap-2 mb-4">
+                                        <div class="px-3 py-1 bg-white/20 rounded text-xs">Home</div>
+                                        <div class="px-3 py-1 bg-white/10 rounded text-xs">Feeds</div>
+                                        <div class="px-3 py-1 bg-white/10 rounded text-xs">Streams</div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <div class="w-8 h-8 bg-white/20 rounded-full"></div>
+                                            <div class="h-2 bg-white/20 rounded w-20"></div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2 mb-2">
+                                            <div class="w-full h-32 bg-white/20 rounded"></div>
+                                            <div class="w-full h-32 bg-white/20 rounded"></div>
+                                        </div>
+                                        <div class="flex gap-4 text-xs">
+                                            <span>123K Likes</span>
+                                            <span>123K Comments</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-2 bg-white/10 rounded">
+                                        <p class="text-xs opacity-70">Add a Comment here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content - Right Side -->
+                <div class="flex-1">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6" style="color: #141D38;">
+                        Interactive Social Feed For Sharing Culture And Moments
+                    </h2>
+                    <p class="text-lg mb-8 leading-relaxed" style="color: #6b7280;">
+                        Connect with your community through YekBûn's dynamic social feed. Share stories, images, and emotions that celebrate Kurdish culture. Engage with posts through likes, comments, and reactions. Build meaningful connections and discover content that resonates with your interests and heritage.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-google-play text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">GET IT ON</p>
+                                <p>Google Play</p>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-apple text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">Download on the</p>
+                                <p>App Store</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: E-Commerce & Shopping -->
+    <section class="py-20 px-6" style="background: #f8f9fa;">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                <!-- Mobile Mockups - Right Side -->
+                <div class="flex-1 flex items-center justify-center gap-4">
+                    <div class="mobile-mockup-container">
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="p-4">
+                                            <div class="w-full h-24 bg-white/20 rounded mb-2"></div>
+                                            <div class="h-2 bg-white/20 rounded mb-1"></div>
+                                            <div class="h-2 bg-white/10 rounded w-3/4"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="p-4">
+                                            <div class="grid grid-cols-2 gap-2 mb-2">
+                                                <div class="w-full h-16 bg-white/20 rounded"></div>
+                                                <div class="w-full h-16 bg-white/20 rounded"></div>
+                                            </div>
+                                            <div class="h-2 bg-white/20 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mobile-mockup-small">
+                            <div class="mobile-screen-small">
+                                <div class="screen-placeholder">
+                                    <div class="screen-content-placeholder">
+                                        <div class="text-center p-4">
+                                            <div class="w-16 h-16 bg-white/20 rounded mx-auto mb-2"></div>
+                                            <div class="h-2 bg-white/20 rounded mb-1"></div>
+                                            <div class="h-2 bg-white/10 rounded w-2/3 mx-auto"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content - Left Side -->
+                <div class="flex-1">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6" style="color: #141D38;">
+                        E-Commerce & Shopping Experience With YekBûn
+                    </h2>
+                    <p class="text-lg mb-8 leading-relaxed" style="color: #6b7280;">
+                        Shop seamlessly with YekBûn's integrated e-commerce platform. Browse products from local and international sellers, discover unique Kurdish items, and make secure purchases. Enjoy a smooth shopping experience with easy navigation, secure payments, and fast delivery options.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-google-play text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">GET IT ON</p>
+                                <p>Google Play</p>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-6 py-3 rounded-lg font-semibold text-white" style="background: #141D38;">
+                            <i class="fab fa-apple text-2xl"></i>
+                            <div>
+                                <p class="text-xs opacity-80">Download on the</p>
+                                <p>App Store</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20 px-6" id="pricing" style="background: #f8f9fa;">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                        Choose Your Plan
+                    </span>
+                </h2>
+                <p class="text-xl max-w-2xl mx-auto" style="color: #141D38;">
+                    Flexible pricing options to match your needs and budget
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="glass-effect rounded-2xl p-8 card-hover">
+                    <div class="text-center">
+                        <h3 class="font-bold text-2xl mb-4" style="color: #141D38;">Basic</h3>
+                        <div class="text-4xl font-bold mb-6" style="color: #141D38;">
+                            <span class="text-3xl">$</span>9
+                            <span class="text-lg" style="color: #6b7280;">/month</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-left">
+                            <li class="flex items-center" style="color: #141D38;"><i class="fas fa-check text-green-500 mr-3"></i>Basic Features
+                            </li>
+                            <li class="flex items-center" style="color: #141D38;"><i class="fas fa-check text-green-500 mr-3"></i>100 Zer
+                                Credits</li>
+                            <li class="flex items-center" style="color: #141D38;"><i class="fas fa-check text-green-500 mr-3"></i>Standard
+                                Support</li>
+                            <li class="flex items-center" style="color: #141D38;"><i class="fas fa-check text-green-500 mr-3"></i>Mobile App
+                                Access</li>
+                        </ul>
+                        <button @click="selectPlan('basic')"
+                            class="w-full py-3 bg-primary-gradient rounded-xl font-semibold text-white hover:opacity-90 transition-opacity">
+                            Choose Basic
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="glass-effect rounded-2xl p-8 card-hover border-2 border-yellow-500/50 relative">
+                    <div
+                        class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-500 text-black px-4 py-1 rounded-full text-sm font-bold">
+                        Most Popular
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-bold text-2xl mb-4">Pro</h3>
+                        <div class="text-4xl font-bold mb-6">
+                            <span class="text-3xl">$</span>29
+                            <span class="text-lg text-gray-400">/month</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-left">
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>All Basic
+                                Features</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>500 Zer
+                                Credits</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Premium
+                                Features</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Priority
+                                Support</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Advanced
+                                Analytics</li>
+                        </ul>
+                        <button @click="selectPlan('pro')"
+                            class="w-full py-3 bg-yellow-500 text-black rounded-xl font-semibold hover:opacity-90 transition-opacity">
+                            Choose Pro
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="glass-effect rounded-2xl p-8 card-hover">
+                    <div class="text-center">
+                        <h3 class="font-bold text-2xl mb-4">Enterprise</h3>
+                        <div class="text-4xl font-bold mb-6">
+                            <span class="text-3xl">$</span>99
+                            <span class="text-lg text-gray-400">/month</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-left">
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>All Pro
+                                Features</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Unlimited Zer
+                                Credits</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Custom
+                                Branding</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>24/7 Dedicated
+                                Support</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>API Access
+                            </li>
+                        </ul>
+                        <button @click="selectPlan('enterprise')"
+                            class="w-full py-3 bg-primary-gradient rounded-xl font-semibold hover:opacity-90 transition-opacity">
+                            Choose Enterprise
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6" id="contact" style="background: #141D38;">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-primary-gradient rounded-xl flex items-center justify-center">
+                            <i class="fas fa-rocket text-white text-lg"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold text-white">Yekbun</span>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Yekbun Social Media App, developed by LogiconnTech, is an innovative platform designed for
+                        future-oriented digital engagement.
+                    </p>
+                </div>
+
+                <!-- Yekbun Sections -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Yekbun - Sections</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>News & Feeds</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>Multimedia & Stream</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>Culture & History</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>Services & Ads</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>E-Commerce & Shops</a></li>
+                    </ul>
+                </div>
+
+                <!-- Policy & Terms -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Yekbun - Policy & Terms</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>Yekbun Legal Notice</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center"><i
+                                    class="fas fa-chevron-right text-xs mr-2"></i>Yekbun Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Get The App -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Get The App</h4>
+                    <div class="space-y-4">
+                        <a href="#" class="block">
+                            <div
+                                class="flex items-center space-x-3 glass-effect rounded-lg p-3 hover:bg-white/20 transition-colors">
+                                <i class="fab fa-google-play text-2xl text-green-400"></i>
+                                <div>
+                                    <p class="text-xs text-gray-400">GET IT ON</p>
+                                    <p class="font-semibold">Google Play</p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#" class="block">
+                            <div
+                                class="flex items-center space-x-3 glass-effect rounded-lg p-3 hover:bg-white/20 transition-colors">
+                                <i class="fab fa-apple text-2xl text-white"></i>
+                                <div>
+                                    <p class="text-xs text-gray-400">DOWNLOAD ON THE</p>
+                                    <p class="font-semibold">App Store</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-white/20 my-8">
+
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <p class="text-gray-400 text-sm">
+                    Copyright © 2025 <a href="https://logiconn.tech"
+                        class="text-blue-400 hover:text-blue-300">LogiconnTech</a>. All Rights Reserved.
+                </p>
+
+                <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Logiconn Legal Notice</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">LogiConn Terms & Condition</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Contact Logiconn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div x-show="showLoginModal" class="modal" :class="{ 'active': showLoginModal }">
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20">
+            <div class="text-center mb-6">
+                <h3 class="font-bold text-2xl mb-2">Welcome Back</h3>
+                <p class="text-gray-300">Enter your email to continue</p>
+            </div>
+
+            <form @submit.prevent="handleLogin">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Email Address</label>
+                    <input x-model="loginEmail" type="email" required
+                        class="w-full px-4 py-3 glass-effect rounded-lg border border-white/20 focus:outline-none focus:border-blue-500 transition-colors bg-transparent text-white placeholder-gray-400"
+                        placeholder="your@email.com">
+                </div>
+
+                <div class="flex space-x-4">
+                    <button type="button" @click="showLoginModal = false"
+                        class="flex-1 py-3 glass-effect rounded-lg hover:bg-white/20 transition-colors">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 py-3 bg-primary-gradient rounded-lg font-semibold hover:opacity-90 transition-opacity">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div x-show="showOtpModal" class="modal" :class="{ 'active': showOtpModal }">
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20">
+            <div class="text-center mb-6">
+                <h3 class="font-bold text-2xl mb-2">Verify Your Account</h3>
+                <p class="text-gray-300">Enter the 6-digit code sent to <span class="text-blue-400"
+                        x-text="loginEmail"></span></p>
+            </div>
+
+            <form @submit.prevent="handleOtpVerification">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Verification Code</label>
+                    <input x-model="otpCode" type="text" maxlength="6" pattern="[0-9]{6}" required
+                        class="w-full px-4 py-3 glass-effect rounded-lg border border-white/20 focus:outline-none focus:border-blue-500 transition-colors bg-transparent text-white placeholder-gray-400 text-center text-2xl tracking-widest"
+                        placeholder="000000">
+                </div>
+
+                <div class="flex space-x-4">
+                    <button type="button" @click="showOtpModal = false; showLoginModal = true"
+                        class="flex-1 py-3 glass-effect rounded-lg hover:bg-white/20 transition-colors">Back</button>
+                    <button type="submit"
+                        class="flex-1 py-3 bg-primary-gradient rounded-lg font-semibold hover:opacity-90 transition-opacity">Verify</button>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="button" @click="resendOtp"
+                        class="text-blue-400 hover:text-blue-300 transition-colors text-sm">Resend Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div x-show="showUserDashboard" class="modal" :class="{ 'active': showUserDashboard }">
+        <div
+            class="bg-white/10 backdrop-blur-md rounded-2xl p-8 max-w-4xl w-full mx-4 border border-white/20 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-bold text-2xl">Account Dashboard</h3>
+                <button @click="showUserDashboard = false" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Account Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-effect rounded-xl p-6">
+                    <h4 class="font-bold text-lg mb-4">Account Information</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Email:</span>
+                            <span x-text="user.email"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Plan:</span>
+                            <span class="capitalize" x-text="user.plan"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Zer Balance:</span>
+                            <span class="text-green-400 font-bold" x-text="user.zerBalance"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Status:</span>
+                            <span class="text-green-400"
+                                x-text="user.subscriptionActive ? 'Active' : 'Inactive'"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6">
+                    <h4 class="font-bold text-lg mb-4">Quick Actions</h4>
+                    <div class="space-y-3">
+                        <button @click="showUpgradeModal = true"
+                            class="w-full py-2 bg-tech-gradient rounded-lg hover:opacity-90 transition-opacity">Upgrade
+                            Account</button>
+                        <button @click="showChargeModal = true"
+                            class="w-full py-2 bg-accent-gradient rounded-lg hover:opacity-90 transition-opacity">Purchase
+                            Zer</button>
+                        <button @click="toggleSubscription" class="w-full py-2"
+                            :class="user.subscriptionActive ? 'bg-red-500 hover:bg-red-600' : 'bg-green-500 hover:bg-green-600'"
+                            class="rounded-lg transition-colors">
+                            <span
+                                x-text="user.subscriptionActive ? 'Deactivate Subscription' : 'Activate Subscription'"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchase History -->
+            <div class="glass-effect rounded-xl p-6">
+                <h4 class="font-bold text-lg mb-4">Recent Transactions</h4>
+                <div class="space-y-3">
+                    <template x-for="transaction in user.transactions" :key="transaction.id">
+                        <div class="flex items-center justify-between py-2 border-b border-white/10">
+                            <div>
+                                <p class="font-medium" x-text="transaction.description"></p>
+                                <p class="text-sm text-gray-400" x-text="transaction.date"></p>
+                            </div>
+                            <span class="font-bold" :class="transaction.amount > 0 ? 'text-green-400' : 'text-red-400'"
+                                x-text="(transaction.amount > 0 ? '+' : '') + transaction.amount + ' ZER'"></span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charge Zer Modal -->
+    <div x-show="showChargeModal" class="modal" :class="{ 'active': showChargeModal }">
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20">
+            <div class="text-center mb-6">
+                <h3 class="font-bold text-2xl mb-2">Purchase Zer Credits</h3>
+                <p class="text-gray-300">Current Balance: <span class="text-green-400 font-bold"
+                        x-text="user.zerBalance"></span> ZER</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <button @click="selectedZerPackage = 100"
+                    :class="selectedZerPackage === 100 ? 'bg-primary-gradient' : 'glass-effect'"
+                    class="p-4 rounded-lg text-center hover:opacity-90 transition-opacity">
+                    <div class="font-bold text-lg">100 ZER</div>
+                    <div class="text-sm text-gray-300">$9.99</div>
+                </button>
+
+                <button @click="selectedZerPackage = 250"
+                    :class="selectedZerPackage === 250 ? 'bg-primary-gradient' : 'glass-effect'"
+                    class="p-4 rounded-lg text-center hover:opacity-90 transition-opacity">
+                    <div class="font-bold text-lg">250 ZER</div>
+                    <div class="text-sm text-gray-300">$19.99</div>
+                </button>
+
+                <button @click="selectedZerPackage = 500"
+                    :class="selectedZerPackage === 500 ? 'bg-primary-gradient' : 'glass-effect'"
+                    class="p-4 rounded-lg text-center hover:opacity-90 transition-opacity">
+                    <div class="font-bold text-lg">500 ZER</div>
+                    <div class="text-sm text-gray-300">$34.99</div>
+                </button>
+
+                <button @click="selectedZerPackage = 1000"
+                    :class="selectedZerPackage === 1000 ? 'bg-primary-gradient' : 'glass-effect'"
+                    class="p-4 rounded-lg text-center hover:opacity-90 transition-opacity">
+                    <div class="font-bold text-lg">1000 ZER</div>
+                    <div class="text-sm text-gray-300">$59.99</div>
+                </button>
+            </div>
+
+            <div class="flex space-x-4">
+                <button @click="showChargeModal = false"
+                    class="flex-1 py-3 glass-effect rounded-lg hover:bg-white/20 transition-colors">Cancel</button>
+                <button @click="purchaseZer"
+                    class="flex-1 py-3 bg-accent-gradient rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                    Purchase <span x-text="selectedZerPackage"></span> ZER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrade Account Modal -->
+    <div x-show="showUpgradeModal" class="modal" :class="{ 'active': showUpgradeModal }">
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20">
+            <div class="text-center mb-6">
+                <h3 class="font-bold text-2xl mb-2">Upgrade Account</h3>
+                <p class="text-gray-300">Current Plan: <span class="text-blue-400 font-bold capitalize"
+                        x-text="user.plan"></span></p>
+            </div>
+
+            <div class="space-y-4 mb-6">
+                <template x-for="plan in availablePlans.filter(p => p.name !== user.plan)" :key="plan.name">
+                    <button @click="selectedUpgradePlan = plan.name"
+                        :class="selectedUpgradePlan === plan.name ? 'bg-primary-gradient' : 'glass-effect'"
+                        class="w-full p-4 rounded-lg text-left hover:opacity-90 transition-opacity">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-lg capitalize" x-text="plan.name"></div>
+                                <div class="text-sm text-gray-300" x-text="plan.features"></div>
+                            </div>
+                            <div class="text-xl font-bold" x-text="'$' + plan.price + '/mo'"></div>
+                        </div>
+                    </button>
+                </template>
+            </div>
+
+            <div class="flex space-x-4">
+                <button @click="showUpgradeModal = false"
+                    class="flex-1 py-3 glass-effect rounded-lg hover:bg-white/20 transition-colors">Cancel</button>
+                <button @click="upgradeAccount"
+                    class="flex-1 py-3 bg-tech-gradient rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                    Upgrade Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Component -->
+    <div x-show="alert.show" class="alert" :class="alert.type" x-text="alert.message"></div>
+
+</body>
+
+</html>
