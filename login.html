@@ -5,19 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Lumen</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .login-container {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-    </style>
 </head>
 <body>
     <div class="login-container flex items-center justify-center px-6 py-12">
@@ -31,7 +20,6 @@
                     <span class="text-white font-bold text-2xl">LUMEN</span>
                 </div>
                 <h1 class="text-3xl font-bold text-white mb-2">Welcome Back</h1>
-                <p class="text-white/80">Enter your email address to receive OTP</p>
             </div>
             
             <!-- Login Form -->
@@ -74,13 +62,9 @@
                         type="submit" 
                         class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
                     >
-                        Send OTP Code
+                        Continue
                     </button>
                     
-                    <!-- Alternative Options -->
-                    <div class="text-center text-sm text-gray-600">
-                        <p>Don't have an account? <a href="#" class="text-indigo-600 font-semibold hover:underline">Sign up</a></p>
-                    </div>
                 </form>
             </div>
             
