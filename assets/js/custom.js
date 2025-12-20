@@ -1,158 +1,244 @@
-function yekbunApp() {
-    return {
-        // UI State
-        mobileMenuOpen: false,
-        selectedLanguage: 'English',
-        showLoginModal: false,
-        showOtpModal: false,
-        showUserDashboard: false,
-        showChargeModal: false,
-        showUpgradeModal: false,
+// Smooth Scroll Animations
+document.addEventListener('DOMContentLoaded', function() {
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
 
-        // Form Data
-        loginEmail: '',
-        otpCode: '',
-        selectedZerPackage: 100,
-        selectedUpgradePlan: '',
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
 
-        // User Data
-        user: {
-            isLoggedIn: false,
-            email: '',
-            plan: 'basic',
-            zerBalance: 0,
-            subscriptionActive: false,
-            transactions: []
-        },
+    // Observe all elements with animate-on-scroll class
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
 
-        // Plans Data
-        availablePlans: [
-            { name: 'basic', price: 9, features: 'Basic features, 100 ZER credits' },
-            { name: 'pro', price: 29, features: 'Premium features, 500 ZER credits' },
-            { name: 'enterprise', price: 99, features: 'All features, Unlimited ZER credits' }
-        ],
+    // Header scroll effect
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        
+        lastScroll = currentScroll;
+    });
 
-        // Alert System
-        alert: {
-            show: false,
-            type: 'success',
-            message: ''
-        },
+    // Smooth reveal animations for sections
+    const sections = document.querySelectorAll('section');
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
 
-        // Methods
-        showAlert(type, message) {
-            this.alert = { show: true, type, message };
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+        section.style.transition = 'all 0.8s ease-out';
+        sectionObserver.observe(section);
+    });
+
+    // Phone mockup hover effects
+    const phoneMockups = document.querySelectorAll('.phone-mockup');
+    phoneMockups.forEach(phone => {
+        phone.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.02)';
+        });
+        phone.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Button ripple effect
+    const buttons = document.querySelectorAll('button, .btn-primary');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            
+            this.appendChild(ripple);
+            
             setTimeout(() => {
-                this.alert.show = false;
-            }, 5000);
-        },
+                ripple.remove();
+            }, 600);
+        });
+    });
 
-        handleLogin() {
-            if (this.loginEmail) {
-                this.showLoginModal = false;
-                this.showOtpModal = true;
-                // Simulate OTP sending
-                this.showAlert('success', 'Verification code sent to your email');
-            }
-        },
-
-        handleOtpVerification() {
-            if (this.otpCode && this.otpCode.length === 6) {
-                // Simulate successful login
-                this.user = {
-                    isLoggedIn: true,
-                    email: this.loginEmail,
-                    plan: 'basic',
-                    zerBalance: 50,
-                    subscriptionActive: true,
-                    transactions: [
-                        { id: 1, description: 'Account upgrade to Pro', amount: -29, date: '2025-12-18' },
-                        { id: 2, description: 'Zer purchase', amount: 100, date: '2025-12-17' },
-                        { id: 3, description: 'Welcome bonus', amount: 50, date: '2025-12-15' }
-                    ]
+    // Counter animation for numbers
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                    }
                 };
-                this.showOtpModal = false;
-                this.showAlert('success', 'Welcome back! You are now logged in.');
-                this.otpCode = '';
-            } else {
-                this.showAlert('error', 'Invalid verification code');
+                
+                counter.classList.add('counted');
+                updateCounter();
             }
-        },
+        });
+    }, { threshold: 0.5 });
 
-        resendOtp() {
-            this.showAlert('success', 'New verification code sent to your email');
-        },
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
 
-        logout() {
-            this.user = {
-                isLoggedIn: false,
-                email: '',
-                plan: 'basic',
-                zerBalance: 0,
-                subscriptionActive: false,
-                transactions: []
-            };
-            this.showAlert('success', 'You have been logged out successfully');
-        },
-
-        selectPlan(plan) {
-            if (!this.user.isLoggedIn) {
-                this.showLoginModal = true;
-                return;
+    // Progress bar animation
+    const progressBars = document.querySelectorAll('.progress-bar');
+    const progressObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const progressBar = entry.target;
+                const width = progressBar.getAttribute('data-width');
+                setTimeout(() => {
+                    progressBar.style.width = width + '%';
+                }, 200);
             }
-            this.selectedUpgradePlan = plan;
-            this.showUpgradeModal = true;
-        },
+        });
+    }, { threshold: 0.5 });
 
-        upgradeAccount() {
-            if (!this.selectedUpgradePlan) return;
+    progressBars.forEach(bar => {
+        progressObserver.observe(bar);
+    });
 
-            const plan = this.availablePlans.find(p => p.name === this.selectedUpgradePlan);
+    // Parallax effect for hero sections
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll('.parallax');
+        
+        parallaxElements.forEach(element => {
+            const speed = element.getAttribute('data-speed') || 0.5;
+            element.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+    });
 
-            // Check if user has enough balance
-            if (this.user.zerBalance < plan.price * 10) { // Assuming 1$ = 10 ZER
-                this.showAlert('error', 'Insufficient ZER balance. Please purchase more ZER credits.');
-                this.showUpgradeModal = false;
-                this.showChargeModal = true;
-                return;
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
             }
+        });
+    });
 
-            this.user.plan = this.selectedUpgradePlan;
-            this.user.zerBalance -= plan.price * 10;
-            this.user.transactions.unshift({
-                id: Date.now(),
-                description: `Account upgrade to ${this.selectedUpgradePlan}`,
-                amount: -plan.price * 10,
-                date: new Date().toISOString().split('T')[0]
+    // Add loading animation
+    window.addEventListener('load', () => {
+        document.body.classList.add('loaded');
+    });
+
+    // Stagger animation for list items
+    const listItems = document.querySelectorAll('.stagger-item');
+    listItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        item.style.transition = `all 0.5s ease ${index * 0.1}s`;
+        
+        const listObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
             });
+        }, { threshold: 0.1 });
+        
+        listObserver.observe(item);
+    });
+});
 
-            this.showUpgradeModal = false;
-            this.showAlert('success', `Account successfully upgraded to ${this.selectedUpgradePlan} plan!`);
-        },
-
-        purchaseZer() {
-            if (!this.user.isLoggedIn) {
-                this.showLoginModal = true;
-                return;
-            }
-
-            // Simulate successful purchase
-            this.user.zerBalance += this.selectedZerPackage;
-            this.user.transactions.unshift({
-                id: Date.now(),
-                description: `ZER purchase (${this.selectedZerPackage} credits)`,
-                amount: this.selectedZerPackage,
-                date: new Date().toISOString().split('T')[0]
-            });
-
-            this.showChargeModal = false;
-            this.showAlert('success', `Successfully purchased ${this.selectedZerPackage} ZER credits!`);
-        },
-
-        toggleSubscription() {
-            this.user.subscriptionActive = !this.user.subscriptionActive;
-            const action = this.user.subscriptionActive ? 'activated' : 'deactivated';
-            this.showAlert('success', `Subscription ${action} successfully!`);
+// Add ripple effect CSS dynamically
+const style = document.createElement('style');
+style.textContent = `
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(0);
+        animation: ripple-animation 0.6s ease-out;
+        pointer-events: none;
+    }
+    
+    @keyframes ripple-animation {
+        to {
+            transform: scale(4);
+            opacity: 0;
         }
     }
+    
+    button, .btn-primary {
+        position: relative;
+        overflow: hidden;
+    }
+`;
+document.head.appendChild(style);
+
+// Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (mobileMenu.classList.contains('hidden')) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        } else {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        }
+    });
+    
+    // Close mobile menu when clicking on a link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        });
+    });
 }
