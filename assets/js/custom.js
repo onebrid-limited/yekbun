@@ -242,3 +242,89 @@ if (mobileMenuBtn && mobileMenu) {
         });
     });
 }
+
+// Language Popup Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const languageBtn = document.getElementById('language-btn');
+    const languageDropdown = document.getElementById('language-dropdown');
+    const currentLang = document.getElementById('current-lang');
+    const mobileLanguageBtn = document.getElementById('mobile-language-btn');
+    const mobileCurrentLang = document.getElementById('mobile-current-lang');
+    
+    // Get saved language or default to EN
+    let selectedLang = localStorage.getItem('selectedLanguage') || 'EN';
+    
+    // Update current language display
+    if (currentLang) currentLang.textContent = selectedLang;
+    if (mobileCurrentLang) mobileCurrentLang.textContent = selectedLang;
+    
+    // Update checkmarks
+    document.querySelectorAll('.language-option').forEach(option => {
+        const lang = option.getAttribute('data-lang');
+        const check = option.querySelector('[data-check]');
+        if (check && check.getAttribute('data-check') === selectedLang) {
+            check.classList.remove('hidden');
+        } else if (check) {
+            check.classList.add('hidden');
+        }
+    });
+    
+    // Desktop language dropdown
+    if (languageBtn && languageDropdown) {
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            languageDropdown.classList.toggle('hidden');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Language selection
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = option.getAttribute('data-lang');
+                selectedLang = lang;
+                localStorage.setItem('selectedLanguage', lang);
+                
+                // Update displays
+                currentLang.textContent = lang;
+                if (mobileCurrentLang) mobileCurrentLang.textContent = lang;
+                
+                // Update checkmarks
+                document.querySelectorAll('[data-check]').forEach(check => {
+                    if (check.getAttribute('data-check') === lang) {
+                        check.classList.remove('hidden');
+                    } else {
+                        check.classList.add('hidden');
+                    }
+                });
+                
+                languageDropdown.classList.add('hidden');
+            });
+        });
+    }
+    
+    // Pricing Auto-scroll
+    const pricingLink = document.querySelector('a[href="#pricing"]');
+    if (pricingLink) {
+        pricingLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const pricingSection = document.getElementById('pricing');
+            if (pricingSection) {
+                const headerOffset = 80;
+                const elementPosition = pricingSection.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    }
+});

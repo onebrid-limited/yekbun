@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">L</span>
+                </div>
+                <span class="text-gray-800 font-semibold text-xl">LUMEN</span>
+            </a>
+            
+            <div class="flex items-center gap-4">
+                <!-- User Info -->
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <div class="text-sm font-semibold text-gray-900" id="user-name">John Doe</div>
+                        <div class="text-xs text-gray-500" id="account-type">Free Plan</div>
+                    </div>
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold" id="user-avatar">
+                        JD
+                    </div>
+                </div>
+                
+                <button id="logout-btn" class="text-red-600 hover:text-red-700 font-medium text-sm flex items-center gap-2">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="hidden md:inline">Logout</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Balance & Account Info -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Balance Card -->
+            <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl shadow-xl p-6 text-white">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-white/80 text-sm mb-1">Current Balance</p>
+                        <p class="text-3xl font-bold" id="zer-balance">250 Zer</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-coins text-2xl"></i>
+                    </div>
+                </div>
+                <button onclick="window.location.href='charge-zer.html'" class="w-full bg-white/20 hover:bg-white/30 text-white py-2 rounded-lg font-semibold transition-colors">
+                    Purchase More Zer
+                </button>
+            </div>
+            
+            <!-- Account Type Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 border-2 border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-gray-500 text-sm mb-1">Account Type</p>
+                        <p class="text-2xl font-bold text-gray-900" id="current-account-type">Free</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="text-xs text-gray-500">Upgrade to unlock more features</div>
+            </div>
+            
+            <!-- Cart Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 border-2 border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-gray-500 text-sm mb-1">Cart Items</p>
+                        <p class="text-2xl font-bold text-gray-900" id="cart-count">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-green-600 text-xl"></i>
+                    </div>
+                </div>
+                <button onclick="showCart()" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                    View Cart
+                </button>
+            </div>
+        </div>
+        
+        <!-- Upgrade Account Cards -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Upgrade Your Account</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Free Plan -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-2 border-gray-100">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-user text-gray-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Free</h3>
+                        <div class="text-3xl font-bold text-gray-900 mb-1">$0</div>
+                        <p class="text-gray-500 text-sm">/month</p>
+                    </div>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span>Basic features</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span>1 wallet</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-100 text-gray-600 py-2 rounded-lg font-semibold cursor-not-allowed" disabled>
+                        Current Plan
+                    </button>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl shadow-xl p-6 border-2 border-blue-400 transform scale-105">
+                    <div class="text-center mb-4">
+                        <div class="bg-yellow-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full inline-block mb-2">POPULAR</div>
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-star text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Pro</h3>
+                        <div class="text-3xl font-bold text-white mb-1">$9</div>
+                        <p class="text-white/80 text-sm">/month</p>
+                    </div>
+                    <ul class="space-y-2 mb-6 text-sm text-white">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span>All Free features</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span>Unlimited wallets</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                    <button onclick="upgradeAccount('Pro', 9)" class="w-full bg-white hover:bg-gray-50 text-indigo-600 py-2 rounded-lg font-semibold transition-colors">
+                        Upgrade to Pro
+                    </button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-2 border-purple-200">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-building text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                        <div class="text-3xl font-bold text-gray-900 mb-1">$29</div>
+                        <p class="text-gray-500 text-sm">/month</p>
+                    </div>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span>All Pro features</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span>Team collaboration</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span>Priority support</span>
+                        </li>
+                    </ul>
+                    <button onclick="upgradeAccount('Enterprise', 29)" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                        Upgrade to Enterprise
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Purchase Zer Cards -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Purchase Zer Cards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:border-blue-300 transition-all cursor-pointer" onclick="addToCart('100 Zer', 10)">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900 mb-1">100 Zer</div>
+                        <div class="text-lg font-bold text-blue-600 mb-3">$10</div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg text-sm font-semibold transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:border-blue-300 transition-all cursor-pointer" onclick="addToCart('250 Zer', 22)">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900 mb-1">250 Zer</div>
+                        <div class="text-lg font-bold text-blue-600 mb-3">$22</div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg text-sm font-semibold transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:border-blue-300 transition-all cursor-pointer" onclick="addToCart('500 Zer', 40)">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900 mb-1">500 Zer</div>
+                        <div class="text-lg font-bold text-blue-600 mb-3">$40</div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg text-sm font-semibold transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:border-blue-300 transition-all cursor-pointer" onclick="addToCart('1000 Zer', 75)">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900 mb-1">1000 Zer</div>
+                        <div class="text-lg font-bold text-blue-600 mb-3">$75</div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg text-sm font-semibold transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subscription Section -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Subscription Management</h2>
+                    <p class="text-gray-600">Manage your active subscriptions</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-semibold" id="subscription-status">
+                        <i class="fas fa-check-circle"></i> Active
+                    </span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-gray-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Pro Subscription</h3>
+                            <p class="text-sm text-gray-500">Renews on Jan 15, 2025</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-900">$9</div>
+                    </div>
+                    <button onclick="toggleSubscription()" id="subscription-btn" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                        <i class="fas fa-pause"></i> Deactivate Subscription
+                    </button>
+                </div>
+                
+                <div class="border border-gray-200 rounded-xl p-4">
+                    <h3 class="font-semibold text-gray-900 mb-4">Merchant Information</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Merchant ID:</span>
+                            <span class="font-semibold text-gray-900">MER-123456</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Status:</span>
+                            <span class="text-green-600 font-semibold">Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-6">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-gray-900">Shopping Cart</h2>
+                <button onclick="closeCart()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be added here -->
+                </div>
+                <div class="border-t border-gray-200 pt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold text-gray-900">Total:</span>
+                        <span class="text-2xl font-bold text-gray-900" id="cart-total">$0</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+        
+        // User data
+        let userData = {
+            balance: 250,
+            accountType: 'Free',
+            subscriptionActive: true,
+            cart: []
+        };
+        
+        // Load user data
+        const savedData = localStorage.getItem('userData');
+        if (savedData) {
+            userData = JSON.parse(savedData);
+        }
+        
+        // Update UI
+        function updateUI() {
+            document.getElementById('zer-balance').textContent = userData.balance + ' Zer';
+            document.getElementById('current-account-type').textContent = userData.accountType;
+            document.getElementById('account-type').textContent = userData.accountType + ' Plan';
+            document.getElementById('cart-count').textContent = userData.cart.length;
+            document.getElementById('subscription-status').innerHTML = userData.subscriptionActive 
+                ? '<i class="fas fa-check-circle"></i> Active' 
+                : '<i class="fas fa-pause-circle"></i> Inactive';
+            document.getElementById('subscription-status').className = userData.subscriptionActive 
+                ? 'px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-semibold'
+                : 'px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-semibold';
+            document.getElementById('subscription-btn').innerHTML = userData.subscriptionActive
+                ? '<i class="fas fa-pause"></i> Deactivate Subscription'
+                : '<i class="fas fa-play"></i> Activate Subscription';
+            document.getElementById('subscription-btn').className = userData.subscriptionActive
+                ? 'w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg font-semibold transition-colors'
+                : 'w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition-colors';
+        }
+        
+        // Upgrade Account
+        function upgradeAccount(plan, cost) {
+            if (userData.balance < cost) {
+                showAlert('error', 'You have no enough balance to upgrade your account. Please purchase more Zer credits.');
+                return;
+            }
+            
+            if (confirm(`Upgrade to ${plan} plan for ${cost} Zer?`)) {
+                userData.balance -= cost;
+                userData.accountType = plan;
+                localStorage.setItem('userData', JSON.stringify(userData));
+                updateUI();
+                showAlert('success', `Account upgraded to ${plan} successfully!`);
+            }
+        }
+        
+        // Add to Cart
+        function addToCart(item, price) {
+            userData.cart.push({ item, price });
+            localStorage.setItem('userData', JSON.stringify(userData));
+            updateUI();
+            showAlert('success', `${item} added to cart!`);
+        }
+        
+        // Show Cart
+        function showCart() {
+            const modal = document.getElementById('cart-modal');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (userData.cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-500 py-8">Your cart is empty</p>';
+                cartTotal.textContent = '$0';
+            } else {
+                cartItems.innerHTML = userData.cart.map((item, index) => `
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">${item.item}</h3>
+                            <p class="text-gray-600 text-sm">$${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+                
+                const total = userData.cart.reduce((sum, item) => sum + item.price, 0);
+                cartTotal.textContent = '$' + total;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+        
+        // Close Cart
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+        
+        // Remove from Cart
+        function removeFromCart(index) {
+            userData.cart.splice(index, 1);
+            localStorage.setItem('userData', JSON.stringify(userData));
+            updateUI();
+            showCart();
+        }
+        
+        // Checkout
+        function checkout() {
+            const total = userData.cart.reduce((sum, item) => sum + item.price, 0);
+            if (userData.balance < total) {
+                showAlert('error', 'Insufficient balance. Please purchase more Zer credits.');
+                return;
+            }
+            
+            userData.balance += userData.cart.reduce((sum, item) => {
+                const zerAmount = parseInt(item.item);
+                return sum + zerAmount;
+            }, 0);
+            
+            userData.cart = [];
+            localStorage.setItem('userData', JSON.stringify(userData));
+            updateUI();
+            closeCart();
+            showAlert('success', 'Purchase completed successfully!');
+        }
+        
+        // Toggle Subscription
+        function toggleSubscription() {
+            userData.subscriptionActive = !userData.subscriptionActive;
+            localStorage.setItem('userData', JSON.stringify(userData));
+            updateUI();
+            
+            if (userData.subscriptionActive) {
+                showAlert('success', 'Subscription activated successfully!');
+            } else {
+                showAlert('success', 'Subscription deactivated successfully!');
+            }
+        }
+        
+        // Show Alert
+        function showAlert(type, message) {
+            const alert = document.createElement('div');
+            alert.className = `alert ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white px-6 py-4 rounded-lg shadow-xl flex items-center gap-3`;
+            alert.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} text-xl"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.animation = 'slideInRight 0.3s ease-out reverse';
+                setTimeout(() => alert.remove(), 300);
+            }, 3000);
+        }
+        
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('userPhone');
+                window.location.href = 'index.html';
+            }
+        });
+        
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>

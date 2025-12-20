@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charge Zer - Lumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">L</span>
+                </div>
+                <span class="text-gray-800 font-semibold text-xl">LUMEN</span>
+            </a>
+            <a href="login.html" class="text-blue-600 hover:text-blue-700 font-medium">Login</a>
+        </nav>
+    </header>
+
+    <!-- Charge Zer Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Charge Zer</h1>
+                <p class="text-xl text-gray-600">Purchase Zer credits to power your Lumen account</p>
+            </div>
+            
+            <!-- Zer Packages -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-2 border-gray-100 hover:border-blue-300 transition-all cursor-pointer">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-gray-900 mb-2">100 Zer</div>
+                        <div class="text-2xl font-bold text-blue-600 mb-4">$10</div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                            Purchase
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl shadow-xl p-6 border-2 border-blue-400 transform scale-105 hover:scale-110 transition-all cursor-pointer">
+                    <div class="text-center">
+                        <div class="bg-yellow-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full inline-block mb-2">POPULAR</div>
+                        <div class="text-4xl font-bold text-white mb-2">500 Zer</div>
+                        <div class="text-2xl font-bold text-yellow-300 mb-4">$45</div>
+                        <div class="text-white/80 text-sm mb-4">Save $5</div>
+                        <button class="w-full bg-white hover:bg-gray-50 text-indigo-600 py-2 rounded-lg font-semibold transition-colors">
+                            Purchase
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-2 border-gray-100 hover:border-purple-300 transition-all cursor-pointer">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-gray-900 mb-2">1000 Zer</div>
+                        <div class="text-2xl font-bold text-purple-600 mb-4">$80</div>
+                        <div class="text-gray-600 text-sm mb-4">Save $20</div>
+                        <button class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                            Purchase
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Section -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">What is Zer?</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Zer is Lumen's virtual currency that allows you to access premium features, upgrade your account, and unlock advanced financial tools. Use Zer to enhance your financial management experience.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bolt text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Instant Access</h3>
+                            <p class="text-gray-600 text-sm">Get immediate access to premium features</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Secure Transactions</h3>
+                            <p class="text-gray-600 text-sm">Bank-level security for all purchases</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -367,10 +367,47 @@
             <!-- Desktop Navigation Links -->
             <div class="hidden md:flex items-center gap-6">
                 <a href="#pricing" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Pricing</a>
-                <a href="#" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Charge Zer</a>
-                <a href="#" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Upgrade account</a>
-                <a href="#" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Login</a>
+                <a href="charge-zer.html" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Charge Zer</a>
+                <a href="dashboard.html" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Upgrade account</a>
+                <a href="login.html" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Login</a>
                 <a href="#contact" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Contact us</a>
+            </div>
+            
+            <!-- Language Selector -->
+            <div class="hidden md:block relative">
+                <button id="language-btn" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors duration-300">
+                    <i class="fas fa-globe text-sm"></i>
+                    <span class="text-sm font-medium" id="current-lang">EN</span>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                
+                <!-- Language Dropdown -->
+                <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-50">
+                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="EN">
+                        <div class="flex items-center justify-between">
+                            <span>English</span>
+                            <i class="fas fa-check text-blue-500 hidden" data-check="EN"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="DE">
+                        <div class="flex items-center justify-between">
+                            <span>Deutsch</span>
+                            <i class="fas fa-check text-blue-500 hidden" data-check="DE"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="FR">
+                        <div class="flex items-center justify-between">
+                            <span>Français</span>
+                            <i class="fas fa-check text-blue-500 hidden" data-check="FR"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="ES">
+                        <div class="flex items-center justify-between">
+                            <span>Español</span>
+                            <i class="fas fa-check text-blue-500 hidden" data-check="ES"></i>
+                        </div>
+                    </a>
+                </div>
             </div>
             
             <!-- Mobile Menu Button -->
@@ -389,10 +426,16 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
             <div class="max-w-7xl mx-auto px-6 py-4 space-y-4">
                 <a href="#pricing" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Pricing</a>
-                <a href="#" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Charge Zer</a>
-                <a href="#" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Upgrade account</a>
-                <a href="#" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Login</a>
+                <a href="charge-zer.html" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Charge Zer</a>
+                <a href="dashboard.html" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Upgrade account</a>
+                <a href="login.html" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Login</a>
                 <a href="#contact" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Contact us</a>
+                <div class="pt-2 border-t border-gray-200">
+                    <button id="mobile-language-btn" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 py-2">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="mobile-current-lang">EN</span>
+                    </button>
+                </div>
                 <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 btn-primary mt-4">
                     Get Started
                     <i class="fas fa-arrow-up-right text-xs"></i>

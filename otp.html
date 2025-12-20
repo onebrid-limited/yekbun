@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - Lumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .otp-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .otp-input {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .otp-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="otp-container flex items-center justify-center px-6 py-12">
+        <div class="max-w-md w-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-lg">
+                        <span class="text-indigo-600 font-bold text-2xl">L</span>
+                    </div>
+                    <span class="text-white font-bold text-2xl">LUMEN</span>
+                </div>
+                <h1 class="text-3xl font-bold text-white mb-2">Verify OTP</h1>
+                <p class="text-white/80" id="phone-display">Code sent to +1 234 567 8900</p>
+            </div>
+            
+            <!-- OTP Form -->
+            <div class="bg-white rounded-2xl shadow-2xl p-8">
+                <form id="otp-form" class="space-y-6">
+                    <!-- OTP Inputs -->
+                    <div class="flex justify-center gap-3 mb-6">
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required />
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required />
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required />
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required />
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required />
+                        <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" required />
+                    </div>
+                    
+                    <!-- Timer -->
+                    <div class="text-center mb-4">
+                        <p class="text-gray-600 text-sm">
+                            Resend code in <span id="timer" class="font-semibold text-indigo-600">60</span>s
+                        </p>
+                    </div>
+                    
+                    <!-- Verify Button -->
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    >
+                        Verify OTP
+                    </button>
+                    
+                    <!-- Resend OTP -->
+                    <div class="text-center">
+                        <button 
+                            type="button" 
+                            id="resend-btn" 
+                            class="text-indigo-600 font-semibold text-sm hover:underline disabled:text-gray-400 disabled:cursor-not-allowed"
+                            disabled
+                        >
+                            Resend OTP
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Back to Login -->
+            <div class="text-center mt-6">
+                <a href="login.html" class="text-white/80 hover:text-white text-sm inline-flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Login
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Display phone number
+        const phone = sessionStorage.getItem('loginPhone') || '+1 234 567 8900';
+        document.getElementById('phone-display').textContent = `Code sent to ${phone}`;
+        
+        // OTP Input handling
+        const otpInputs = document.querySelectorAll('.otp-input');
+        
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+        
+        // Timer
+        let timeLeft = 60;
+        const timerEl = document.getElementById('timer');
+        const resendBtn = document.getElementById('resend-btn');
+        
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerEl.parentElement.style.display = 'none';
+                resendBtn.disabled = false;
+            }
+        }, 1000);
+        
+        // Resend OTP
+        resendBtn.addEventListener('click', () => {
+            timeLeft = 60;
+            timerEl.textContent = timeLeft;
+            timerEl.parentElement.style.display = 'block';
+            resendBtn.disabled = true;
+            
+            // Restart countdown
+            const newCountdown = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(newCountdown);
+                    timerEl.parentElement.style.display = 'none';
+                    resendBtn.disabled = false;
+                }
+            }, 1000);
+        });
+        
+        // Form Submit
+        document.getElementById('otp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get OTP code
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+            
+            if (otp.length === 6) {
+                // Store login status
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userPhone', phone);
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Please enter complete OTP code');
+            }
+        });
+    </script>
+</body>
+</html>
