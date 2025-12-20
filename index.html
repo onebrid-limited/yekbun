@@ -414,12 +414,6 @@
             <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-blue-600 transition-colors">
                 <i class="fas fa-bars text-xl"></i>
             </button>
-            
-            <!-- Desktop CTA Button -->
-            <button class="hidden md:flex bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-2 rounded-lg text-sm font-medium items-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-lg btn-primary">
-                Get Started
-                <i class="fas fa-arrow-up-right text-xs"></i>
-            </button>
         </nav>
         
         <!-- Mobile Menu -->
@@ -1542,116 +1536,146 @@
     </section>
 
     <!-- Comprehensive Footer -->
-    <footer id="contact" class="bg-gradient-to-b from-white to-gray-50 py-16 px-6">
+    <footer id="contact" class="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 py-16 px-6">
         <div class="max-w-7xl mx-auto">
-            <!-- Top Row: Logo and Email -->
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-gray-200 mb-12">
-                <!-- Left: Logo and Tagline -->
-                <div class="flex items-center gap-4">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 bg-blue-400 rounded-lg flex items-center justify-center">
-                            <span class="text-white font-bold text-sm">L</span>
+            <!-- Main Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1: Logo and Description -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">L</span>
                         </div>
-                        <span class="text-gray-900 font-bold text-xl">LUMEN</span>
+                        <div>
+                            <div class="text-white font-bold text-xl">LUMEN</div>
+                            <div class="text-blue-400 text-xs font-medium">LUMEN.TECH</div>
+                        </div>
                     </div>
-                    <div class="h-6 w-px bg-gray-300"></div>
-                    <p class="text-gray-500 text-sm">The personal finance app for everyone</p>
+                    <p class="text-white/80 text-sm leading-relaxed">
+                        Lumen Finance App, developed by Lumen.tech, is an innovative platform designed for future-oriented financial management and digital engagement.
+                    </p>
                 </div>
                 
-                <!-- Right: Contact Email -->
-                <a href="mailto:hello@lumen.ai" class="flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
-                    <i class="fas fa-envelope text-gray-600"></i>
-                    <span class="text-gray-900 font-medium">hello@lumen.ai</span>
-                    <i class="fas fa-arrow-right text-gray-600 text-sm"></i>
-                </a>
-            </div>
-            
-            <!-- Middle Section: Navigation Links -->
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-                <!-- Column 1: Product -->
+                <!-- Column 2: LUMEN - SECTIONS -->
                 <div>
-                    <h3 class="text-gray-900 font-semibold mb-4">Product</h3>
+                    <h3 class="text-white font-bold text-sm uppercase mb-4 relative pb-3">
+                        LUMEN - SECTIONS
+                        <div class="absolute bottom-0 left-0 w-12 h-px bg-blue-400">
+                            <div class="absolute -right-1 -top-1 w-2 h-2 bg-blue-400 rounded-full"></div>
+                        </div>
+                    </h3>
                     <ul class="space-y-3">
-                        <li><a href="#" class="text-gray-600 hover:text-blue-600 hover:translate-x-1 text-sm transition-all duration-300 inline-block stagger-item">Smart Transactions</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-blue-600 hover:translate-x-1 text-sm transition-all duration-300 inline-block stagger-item">AI Assistant</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-blue-600 hover:translate-x-1 text-sm transition-all duration-300 inline-block stagger-item">Spending Growth</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-blue-600 hover:translate-x-1 text-sm transition-all duration-300 inline-block stagger-item">Budget Tracker</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-blue-600 hover:translate-x-1 text-sm transition-all duration-300 inline-block stagger-item">Money Management</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Column 2: Company -->
-                <div>
-                    <h3 class="text-gray-900 font-semibold mb-4">Company</h3>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">About Us</a></li>
                         <li>
-                            <a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors flex items-center gap-2">
-                                Careers
-                                <span class="bg-blue-50 text-blue-500 border border-blue-200 rounded-full px-2 py-0.5 text-xs font-medium">Hiring</span>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>News & Feeds</span>
                             </a>
                         </li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Pricing</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Contact Us</a></li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>Multimedia & Stream</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>Culture & History</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>Services & Ads</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>E-Commerce & Shops</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
                 
-                <!-- Column 3: Resource -->
+                <!-- Column 3: LUMEN - POLICY & TERMS -->
                 <div>
-                    <h3 class="text-gray-900 font-semibold mb-4">Resource</h3>
+                    <h3 class="text-white font-bold text-sm uppercase mb-4 relative pb-3">
+                        LUMEN - POLICY & TERMS
+                        <div class="absolute bottom-0 left-0 w-12 h-px bg-blue-400">
+                            <div class="absolute -right-1 -top-1 w-2 h-2 bg-blue-400 rounded-full"></div>
+                        </div>
+                    </h3>
                     <ul class="space-y-3">
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Blog</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Support</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Status</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Tutorials</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Join Community</a></li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>Lumen Legal Notice</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-blue-400 text-sm transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-chevron-right text-xs text-white/60 group-hover:text-blue-400"></i>
+                                <span>Lumen Terms & Conditions</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
                 
-                <!-- Column 4: Documentation -->
+                <!-- Column 4: GET THE APP -->
                 <div>
-                    <h3 class="text-gray-900 font-semibold mb-4">Documentation</h3>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Getting Started</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Component</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">API Playground</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Pricing</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Integration</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Column 5: Legal -->
-                <div>
-                    <h3 class="text-gray-900 font-semibold mb-4">Legal</h3>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Privacy Policy</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Terms of Service</a></li>
-                        <li><a href="#" class="text-gray-600 hover:text-gray-900 text-sm transition-colors">Cookie Policy</a></li>
-                    </ul>
+                    <h3 class="text-white font-bold text-sm uppercase mb-4 relative pb-3">
+                        GET THE APP
+                        <div class="absolute bottom-0 left-0 w-12 h-px border-b-2 border-dashed border-blue-400">
+                            <div class="absolute -right-1 -top-1 w-2 h-2 bg-blue-400 rounded-full"></div>
+                        </div>
+                    </h3>
+                    <div class="space-y-3">
+                        <!-- Google Play Button -->
+                        <a href="#" class="block bg-gray-800 hover:bg-gray-700 rounded-lg p-3 transition-colors group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded flex items-center justify-center">
+                                    <i class="fab fa-google-play text-white text-lg"></i>
+                                </div>
+                                <div class="text-white">
+                                    <div class="text-xs text-white/70">GET IT ON</div>
+                                    <div class="text-sm font-semibold">Google Play</div>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- App Store Button -->
+                        <a href="#" class="block bg-gray-800 hover:bg-gray-700 rounded-lg p-3 transition-colors group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gray-700 rounded flex items-center justify-center">
+                                    <i class="fab fa-apple text-white text-xl"></i>
+                                </div>
+                                <div class="text-white">
+                                    <div class="text-xs text-white/70">DOWNLOAD ON THE</div>
+                                    <div class="text-sm font-semibold">App Store</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
             
-            <!-- Bottom Row: Copyright and Social Media -->
-            <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-gray-200">
-                <!-- Left: Copyright -->
-                <p class="text-gray-500 text-sm">
-                    © 2025 Lumen AI. All rights reserved.
-                </p>
-                
-                <!-- Right: Social Media Icons -->
-                <div class="flex items-center gap-3">
-                    <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:text-white hover:bg-gradient-to-br hover:from-pink-500 hover:to-purple-500 hover:border-transparent transition-all duration-300 hover:scale-110 hover:rotate-5">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:text-white hover:bg-blue-600 hover:border-transparent transition-all duration-300 hover:scale-110 hover:-rotate-5">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:text-white hover:bg-blue-400 hover:border-transparent transition-all duration-300 hover:scale-110 hover:rotate-5">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:text-white hover:bg-red-600 hover:border-transparent transition-all duration-300 hover:scale-110 hover:-rotate-5">
-                        <i class="fab fa-youtube"></i>
-                    </a>
+            <!-- Bottom Copyright Bar -->
+            <div class="border-t border-white/10 pt-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <!-- Left: Copyright -->
+                    <p class="text-white/60 text-sm">
+                        Copyright @ 2025 <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors">lumen.tech</a>. All Rights Reserved.
+                    </p>
+                    
+                    <!-- Right: Legal Links -->
+                    <div class="flex items-center gap-4 text-sm">
+                        <a href="#" class="text-white/80 hover:text-blue-400 transition-colors">Lumen Legal Notice</a>
+                        <span class="text-white/30">|</span>
+                        <a href="#" class="text-white/80 hover:text-blue-400 transition-colors">Lumen Terms & Condition</a>
+                        <span class="text-white/30">|</span>
+                        <a href="#contact" class="text-white/80 hover:text-blue-400 transition-colors">Contact Lumen</a>
+                    </div>
                 </div>
             </div>
         </div>

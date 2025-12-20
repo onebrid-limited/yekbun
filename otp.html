@@ -48,7 +48,7 @@
                     <span class="text-white font-bold text-2xl">LUMEN</span>
                 </div>
                 <h1 class="text-3xl font-bold text-white mb-2">Verify OTP</h1>
-                <p class="text-white/80" id="phone-display">Code sent to +1 234 567 8900</p>
+                <p class="text-white/80" id="email-display">Code sent to your email</p>
             </div>
             
             <!-- OTP Form -->
@@ -104,9 +104,9 @@
     </div>
     
     <script>
-        // Display phone number
-        const phone = sessionStorage.getItem('loginPhone') || '+1 234 567 8900';
-        document.getElementById('phone-display').textContent = `Code sent to ${phone}`;
+        // Display email address
+        const email = sessionStorage.getItem('loginEmail') || 'your.email@example.com';
+        document.getElementById('email-display').textContent = `Code sent to ${email}`;
         
         // OTP Input handling
         const otpInputs = document.querySelectorAll('.otp-input');
@@ -171,7 +171,7 @@
             if (otp.length === 6) {
                 // Store login status
                 sessionStorage.setItem('isLoggedIn', 'true');
-                sessionStorage.setItem('userPhone', phone);
+                sessionStorage.setItem('userEmail', email);
                 
                 // Redirect to dashboard
                 window.location.href = 'dashboard.html';
