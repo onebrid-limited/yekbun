@@ -10,33 +10,127 @@
 </head>
 <body class="bg-gray-50">
     <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-40">
+    <header class="bg-black sticky top-0 z-40">
         <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                    <span class="text-white font-bold text-lg">L</span>
-                </div>
-                <span class="text-gray-800 font-semibold text-xl">LUMEN</span>
+            <!-- Left Side: Logo -->
+            <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+               <img src="assets/images/logo.svg" alt="Lumen" class="w-16 h-16">
             </a>
             
-            <div class="flex items-center gap-4">
-                <!-- User Info -->
-                <div class="flex items-center gap-3">
-                    <div class="text-right hidden md:block">
-                        <div class="text-sm font-semibold text-gray-900" id="user-name">John Doe</div>
-                        <div class="text-xs text-gray-500" id="account-type">Free Plan</div>
+            <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
+            <div class="hidden md:flex items-center gap-0 bg-gray-800 rounded-full px-2 py-1">
+                <a href="index.html#pricing" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-tag text-xs"></i>
+                    <span>Pricing</span>
+                </a>
+                <a href="charge-zer.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-coins text-xs"></i>
+                    <span>Charge Zer</span>
+                </a>
+                <a href="dashboard.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-up text-xs"></i>
+                    <span>Upgrade account</span>
+                </a>
+                <a href="index.html#contact" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-envelope text-xs"></i>
+                    <span>Contact us</span>
+                </a>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="current-lang">EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    
+                    <!-- Language Dropdown -->
+                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-gray-800 rounded-xl shadow-2xl border border-gray-700 overflow-hidden z-50">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="EN">
+                            <div class="flex items-center justify-between">
+                                <span>English</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="EN"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="DE">
+                            <div class="flex items-center justify-between">
+                                <span>Deutsch</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="DE"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="FR">
+                            <div class="flex items-center justify-between">
+                                <span>Français</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="FR"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="ES">
+                            <div class="flex items-center justify-between">
+                                <span>Español</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="ES"></i>
+                            </div>
+                        </a>
                     </div>
-                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold" id="user-avatar">
+                </div>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- User Info -->
+                <div class="flex items-center gap-3 px-4">
+                    <div class="text-right hidden lg:block">
+                        <div class="text-sm font-semibold text-white" id="user-name">John Doe</div>
+                        <div class="text-xs text-white/70" id="account-type">Free Plan</div>
+                    </div>
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold text-xs" id="user-avatar">
                         JD
                     </div>
                 </div>
-                
-                <button id="logout-btn" class="text-red-600 hover:text-red-700 font-medium text-sm flex items-center gap-2">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span class="hidden md:inline">Logout</span>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Logout Button -->
+                <button id="logout-btn" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 flex items-center gap-2">
+                    <i class="fas fa-sign-out-alt text-xs"></i>
+                    <span>Logout</span>
                 </button>
             </div>
+            
+            <!-- Mobile Menu Button (Right Side) -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
         </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-6 py-4 space-y-4">
+                <a href="index.html#pricing" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Pricing</a>
+                <a href="charge-zer.html" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Charge Zer</a>
+                <a href="dashboard.html" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Upgrade account</a>
+                <a href="index.html#contact" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Contact us</a>
+                <div class="pt-2 border-t border-gray-700">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold" id="mobile-user-avatar">
+                                JD
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-white" id="mobile-user-name">John Doe</div>
+                                <div class="text-xs text-white/70" id="mobile-account-type">Free Plan</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="mobile-logout-btn" class="w-full bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 text-center">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+                <div class="pt-2 border-t border-gray-700">
+                    <button id="mobile-language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 py-2">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="mobile-current-lang">EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </header>
 
     <!-- Dashboard Content -->
@@ -454,16 +548,42 @@
         }
         
         // Logout
-        document.getElementById('logout-btn').addEventListener('click', function() {
+        const logoutBtn = document.getElementById('logout-btn');
+        const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+        
+        function handleLogout() {
             if (confirm('Are you sure you want to logout?')) {
                 sessionStorage.removeItem('isLoggedIn');
-                sessionStorage.removeItem('userPhone');
+                sessionStorage.removeItem('userEmail');
                 window.location.href = 'index.html';
             }
-        });
+        }
+        
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', handleLogout);
+        }
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.addEventListener('click', handleLogout);
+        }
+        
+        // Update mobile user info
+        function updateMobileUserInfo() {
+            const mobileUserName = document.getElementById('mobile-user-name');
+            const mobileAccountType = document.getElementById('mobile-account-type');
+            const mobileUserAvatar = document.getElementById('mobile-user-avatar');
+            
+            if (mobileUserName) mobileUserName.textContent = userData.name;
+            if (mobileAccountType) mobileAccountType.textContent = userData.accountType + ' Plan';
+            if (mobileUserAvatar) {
+                const initials = userData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                mobileUserAvatar.textContent = initials;
+            }
+        }
         
         // Initialize
         updateUI();
+        updateMobileUserInfo();
     </script>
+    <script src="assets/js/custom.js"></script>
 </body>
 </html>

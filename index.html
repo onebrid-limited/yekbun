@@ -4,88 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lumen - Money made simple, for everyone</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+    <link rel="icon" href="assets/images/favicon.svg" class="w-4 h-4">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-white">
     <!-- Header Navigation -->
-    <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
+    <header class="fixed top-0 left-0 right-0 bg-black z-50">
         <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <!-- Logo -->
+            <!-- Left Side: Logo -->
             <div class="flex items-center gap-2 group cursor-pointer">
-               <img src="assets/images/logo.svg" alt="Lumen" class="w-16 h-16">
+               <img src="assets/images/logo.png" alt="Lumen" class="w-8 h-8">
             </div>
             
-            <!-- Desktop Navigation Links -->
-            <div class="hidden md:flex items-center gap-6">
-                <a href="#pricing" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Pricing</a>
-                <a href="charge-zer.html" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Charge Zer</a>
-                <a href="dashboard.html" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Upgrade account</a>
-                <a href="login.html" class="text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300">Login</a>
-            </div>
-            
-            <!-- Language Selector -->
-            <div class="hidden md:block relative">
-                <button id="language-btn" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors duration-300">
-                    <i class="fas fa-globe text-sm"></i>
-                    <span class="text-sm font-medium" id="current-lang">EN</span>
-                    <i class="fas fa-chevron-down text-xs"></i>
-                </button>
-                
-                <!-- Language Dropdown -->
-                <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-50">
-                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="EN">
-                        <div class="flex items-center justify-between">
-                            <span>English</span>
-                            <i class="fas fa-check text-blue-500 hidden" data-check="EN"></i>
-                        </div>
-                    </a>
-                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="DE">
-                        <div class="flex items-center justify-between">
-                            <span>Deutsch</span>
-                            <i class="fas fa-check text-blue-500 hidden" data-check="DE"></i>
-                        </div>
-                    </a>
-                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="FR">
-                        <div class="flex items-center justify-between">
-                            <span>Français</span>
-                            <i class="fas fa-check text-blue-500 hidden" data-check="FR"></i>
-                        </div>
-                    </a>
-                    <a href="#" class="language-option block px-4 py-3 hover:bg-blue-50 transition-colors text-sm font-medium text-gray-700" data-lang="ES">
-                        <div class="flex items-center justify-between">
-                            <span>Español</span>
-                            <i class="fas fa-check text-blue-500 hidden" data-check="ES"></i>
-                        </div>
-                    </a>
+            <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
+            <div class="hidden md:flex items-center gap-0 bg-gray-800 rounded-full px-2 py-1">
+                <a href="#pricing" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-tag text-xs"></i>
+                    <span>Pricing</span>
+                </a>
+                <a href="charge-zer.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-coins text-xs"></i>
+                    <span>Charge Zer</span>
+                </a>
+                <a href="dashboard.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-up text-xs"></i>
+                    <span>Upgrade account</span>
+                </a>
+                <a href="#contact" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-envelope text-xs"></i>
+                    <span>Contact us</span>
+                </a>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="current-lang">EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    
+                    <!-- Language Dropdown -->
+                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-gray-800 rounded-xl shadow-2xl border border-gray-700 overflow-hidden z-50">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="EN">
+                            <div class="flex items-center justify-between">
+                                <span>English</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="EN"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="DE">
+                            <div class="flex items-center justify-between">
+                                <span>Deutsch</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="DE"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="FR">
+                            <div class="flex items-center justify-between">
+                                <span>Français</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="FR"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="ES">
+                            <div class="flex items-center justify-between">
+                                <span>Español</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="ES"></i>
+                            </div>
+                        </a>
+                    </div>
                 </div>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Login Button -->
+                <a href="login.html" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105">
+                    Log in
+                </a>
             </div>
             
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-blue-600 transition-colors">
+            <!-- Mobile Menu Button (Right Side) -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 transition-colors">
                 <i class="fas fa-bars text-xl"></i>
             </button>
         </nav>
         
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800">
             <div class="max-w-7xl mx-auto px-6 py-4 space-y-4">
-                <a href="#pricing" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Pricing</a>
-                <a href="charge-zer.html" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Charge Zer</a>
-                <a href="dashboard.html" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Upgrade account</a>
-                <a href="login.html" class="block text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 py-2">Login</a>
-                <div class="pt-2 border-t border-gray-200">
-                    <button id="mobile-language-btn" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 py-2">
+                <a href="#pricing" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Pricing</a>
+                <a href="charge-zer.html" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Charge Zer</a>
+                <a href="dashboard.html" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Upgrade account</a>
+                <a href="#contact" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Contact us</a>
+                <a href="login.html" class="block bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 text-center mt-4">
+                    Log in
+                </a>
+                <div class="pt-2 border-t border-gray-700">
+                    <button id="mobile-language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 py-2">
                         <i class="fas fa-globe text-sm"></i>
                         <span class="text-sm font-medium" id="mobile-current-lang">EN</span>
                     </button>
                 </div>
-                <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 btn-primary mt-4">
-                    Get Started
-                    <i class="fas fa-arrow-up-right text-xs"></i>
-                </button>
             </div>
         </div>
     </header>
@@ -1194,14 +1212,8 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <!-- Column 1: Logo and Description -->
                 <div class="md:col-span-1">
-                    <div class="flex items-center gap-2 mb-4">
-                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
-                            <span class="text-white font-bold text-xl">L</span>
-                        </div>
-                        <div>
-                            <div class="text-white font-bold text-xl">LUMEN</div>
-                            <div class="text-blue-400 text-xs font-medium">LUMEN.TECH</div>
-                        </div>
+                    <div class="mb-4">
+                        <img src="assets/images/logo.png" alt="Lumen" class="w-10 h-10">
                     </div>
                     <p class="text-white/80 text-sm leading-relaxed">
                         Lumen Finance App, developed by Lumen.tech, is an innovative platform designed for future-oriented financial management and digital engagement.
