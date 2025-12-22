@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Notice - Lumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-black sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Left Side: Logo -->
+            <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+               <img src="assets/images/logo.png" alt="Lumen" class="w-8 h-8">
+            </a>
+            
+            <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
+            <div class="hidden md:flex items-center gap-0 bg-gray-800 rounded-full px-2 py-1">
+                <a href="index.html#pricing" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-tag text-xs"></i>
+                    <span>Pricing</span>
+                </a>
+                <a href="charge-zer.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-coins text-xs"></i>
+                    <span>Charge Zer</span>
+                </a>
+                <a href="dashboard.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-up text-xs"></i>
+                    <span>Upgrade account</span>
+                </a>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="current-lang">EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    
+                    <!-- Language Dropdown -->
+                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-gray-800 rounded-xl shadow-2xl border border-gray-700 overflow-hidden z-50">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="EN">
+                            <div class="flex items-center justify-between">
+                                <span>English</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="EN"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="DE">
+                            <div class="flex items-center justify-between">
+                                <span>Deutsch</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="DE"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="FR">
+                            <div class="flex items-center justify-between">
+                                <span>Français</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="FR"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="ES">
+                            <div class="flex items-center justify-between">
+                                <span>Español</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="ES"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Login Button -->
+                <a href="login.html" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105">
+                    Log in
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button (Right Side) -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Legal Notice Content -->
+    <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Legal Notice</h1>
+                <p class="text-gray-600">Last updated: January 2025</p>
+            </div>
+
+            <!-- Content -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 space-y-8">
+                <!-- Company Information -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-building text-blue-600"></i>
+                        Company Information
+                    </h2>
+                    <div class="space-y-2 text-gray-700">
+                        <p><strong>Company Name:</strong> Lumen Technologies</p>
+                        <p><strong>Legal Entity:</strong> Lumen.tech</p>
+                        <p><strong>Registered Address:</strong> [Your Company Address]</p>
+                        <p><strong>Email:</strong> legal@lumen.tech</p>
+                        <p><strong>Phone:</strong> [Your Phone Number]</p>
+                    </div>
+                </div>
+
+                <!-- Responsible for Content -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-user-shield text-blue-600"></i>
+                        Responsible for Content
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        The content of this website is the responsibility of Lumen Technologies. All information provided on this website is for general informational purposes only. While we strive to keep the information up to date and correct, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose.
+                    </p>
+                </div>
+
+                <!-- Intellectual Property -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-copyright text-blue-600"></i>
+                        Intellectual Property Rights
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        All content on this website, including but not limited to text, graphics, logos, icons, images, audio clips, digital downloads, data compilations, and software, is the property of Lumen Technologies or its content suppliers and is protected by international copyright laws.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        The compilation of all content on this website is the exclusive property of Lumen Technologies and is protected by international copyright laws. All software used on this website is the property of Lumen Technologies or its software suppliers and is protected by international copyright laws.
+                    </p>
+                </div>
+
+                <!-- Limitation of Liability -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-exclamation-triangle text-blue-600"></i>
+                        Limitation of Liability
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Lumen Technologies shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages resulting from the use or inability to use the website or services, even if Lumen Technologies has been advised of the possibility of such damages. This limitation of liability applies to all claims, whether based on warranty, contract, tort, or any other legal theory.
+                    </p>
+                </div>
+
+                <!-- External Links -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-external-link-alt text-blue-600"></i>
+                        External Links
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Our website may contain links to external websites that are not provided or maintained by or in any way affiliated with Lumen Technologies. Please note that Lumen Technologies does not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites. We are not responsible for the content of external websites linked from our site.
+                    </p>
+                </div>
+
+                <!-- Data Protection -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-shield-alt text-blue-600"></i>
+                        Data Protection
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        The protection of your personal data is important to us. For detailed information about how we collect, use, and protect your personal data, please refer to our Privacy Policy. By using our website, you consent to the collection and use of information in accordance with our Privacy Policy.
+                    </p>
+                </div>
+
+                <!-- Governing Law -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <i class="fas fa-gavel text-blue-600"></i>
+                        Governing Law
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        These terms and conditions are governed by and construed in accordance with the laws of [Your Jurisdiction]. Any disputes relating to these terms and conditions shall be subject to the exclusive jurisdiction of the courts of [Your Jurisdiction].
+                    </p>
+                </div>
+
+                <!-- Contact -->
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Questions about this Legal Notice?</h3>
+                    <p class="text-gray-700 mb-4">
+                        If you have any questions about this Legal Notice, please contact us at:
+                    </p>
+                    <div class="flex items-center gap-2 text-blue-600">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:legal@lumen.tech" class="hover:underline">legal@lumen.tech</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="mt-8 text-center">
+                <a href="index.html" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">
+                    Copyright @ 2025 <a href="#" class="text-blue-600 hover:text-blue-700 transition-colors font-semibold">lumen.tech</a>. All Rights Reserved.
+                </p>
+                <div class="flex items-center gap-4 text-sm">
+                    <a href="legal-notice.html" class="text-gray-600 hover:text-blue-600 transition-colors">Lumen Legal Notice</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="terms.html" class="text-gray-600 hover:text-blue-600 transition-colors">Lumen Terms & Condition</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="index.html#contact" class="text-gray-600 hover:text-blue-600 transition-colors">Contact Lumen</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/custom.js"></script>
+</body>
+</html>

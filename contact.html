@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Lumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-black sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Left Side: Logo -->
+            <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+               <img src="assets/images/logo.png" alt="Lumen" class="w-8 h-8">
+            </a>
+            
+            <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
+            <div class="hidden md:flex items-center gap-0 bg-gray-800 rounded-full px-2 py-1">
+                <a href="index.html#pricing" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-tag text-xs"></i>
+                    <span>Pricing</span>
+                </a>
+                <a href="charge-zer.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-coins text-xs"></i>
+                    <span>Charge Zer</span>
+                </a>
+                <a href="dashboard.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-up text-xs"></i>
+                    <span>Upgrade account</span>
+                </a>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="current-lang">EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    
+                    <!-- Language Dropdown -->
+                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-gray-800 rounded-xl shadow-2xl border border-gray-700 overflow-hidden z-50">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="EN">
+                            <div class="flex items-center justify-between">
+                                <span>English</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="EN"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="DE">
+                            <div class="flex items-center justify-between">
+                                <span>Deutsch</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="DE"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="FR">
+                            <div class="flex items-center justify-between">
+                                <span>Français</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="FR"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="ES">
+                            <div class="flex items-center justify-between">
+                                <span>Español</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="ES"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Login Button -->
+                <a href="login.html" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105">
+                    Log in
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button (Right Side) -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-6 py-4 space-y-4">
+                <a href="index.html#pricing" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Pricing</a>
+                <a href="charge-zer.html" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Charge Zer</a>
+                <a href="dashboard.html" class="block text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 py-2">Upgrade account</a>
+                <a href="login.html" class="block bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 text-center mt-4">
+                    Log in
+                </a>
+                <div class="pt-2 border-t border-gray-700">
+                    <button id="mobile-language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 py-2">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="mobile-current-lang">EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Get in Touch</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Have a question or need help? We're here to assist you. Reach out to us through any of the following methods.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Contact Information Cards -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- Email Card -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-shadow">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-envelope text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Email Us</h3>
+                        <p class="text-gray-600 text-sm mb-3">Send us an email and we'll get back to you within 24 hours.</p>
+                        <a href="mailto:support@lumen.tech" class="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-2">
+                            support@lumen.tech
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-shadow">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-phone text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Call Us</h3>
+                        <p class="text-gray-600 text-sm mb-3">Speak directly with our support team during business hours.</p>
+                        <a href="tel:+1234567890" class="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-2">
+                            +1 (234) 567-8900
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Address Card -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-shadow">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Visit Us</h3>
+                        <p class="text-gray-600 text-sm mb-3">Our office is open Monday to Friday, 9 AM - 6 PM.</p>
+                        <address class="text-gray-700 not-italic">
+                            123 Business Street<br>
+                            Suite 100<br>
+                            City, State 12345<br>
+                            United States
+                        </address>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Follow Us</h3>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-blue-600 rounded-full flex items-center justify-center text-gray-600 hover:text-white transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center text-gray-600 hover:text-white transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-pink-600 rounded-full flex items-center justify-center text-gray-600 hover:text-white transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-blue-700 rounded-full flex items-center justify-center text-gray-600 hover:text-white transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-10">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="first-name" class="block text-gray-700 font-medium mb-2">First Name <span class="text-red-500">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="first-name" 
+                                        name="first-name" 
+                                        required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                        placeholder="John"
+                                    />
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-gray-700 font-medium mb-2">Last Name <span class="text-red-500">*</span></label>
+                                    <input 
+                                        type="text" 
+                                        id="last-name" 
+                                        name="last-name" 
+                                        required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                        placeholder="Doe"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email Address <span class="text-red-500">*</span></label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                    placeholder="john.doe@example.com"
+                                />
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                    placeholder="+1 (234) 567-8900"
+                                />
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-gray-700 font-medium mb-2">Subject <span class="text-red-500">*</span></label>
+                                <select 
+                                    id="subject" 
+                                    name="subject" 
+                                    required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                                >
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="support">Technical Support</option>
+                                    <option value="billing">Billing Question</option>
+                                    <option value="feature">Feature Request</option>
+                                    <option value="bug">Report a Bug</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Message <span class="text-red-500">*</span></label>
+                                <textarea 
+                                    id="message" 
+                                    name="message" 
+                                    rows="6" 
+                                    required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
+                                    placeholder="Tell us how we can help you..."
+                                ></textarea>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <input 
+                                    type="checkbox" 
+                                    id="privacy" 
+                                    name="privacy" 
+                                    required
+                                    class="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                                />
+                                <label for="privacy" class="text-sm text-gray-600">
+                                    I agree to the <a href="terms.html" class="text-blue-600 hover:underline">Terms & Conditions</a> and <a href="legal-notice.html" class="text-blue-600 hover:underline">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <button 
+                                type="submit" 
+                                class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+                            >
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Send Message
+                            </button>
+                        </form>
+
+                        <!-- Success Message (Hidden by default) -->
+                        <div id="success-message" class="hidden mt-6 bg-green-50 border border-green-200 rounded-lg p-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                                <div>
+                                    <h3 class="font-semibold text-green-900">Message Sent Successfully!</h3>
+                                    <p class="text-sm text-green-700">We'll get back to you within 24 hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="mt-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Frequently Asked Questions</h2>
+                    <p class="text-gray-600">Quick answers to common questions</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                            <i class="fas fa-question-circle text-blue-600"></i>
+                            How do I reset my password?
+                        </h3>
+                        <p class="text-gray-600 text-sm">You can reset your password by clicking on "Forgot Password" on the login page. We'll send you a reset link via email.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                            <i class="fas fa-question-circle text-blue-600"></i>
+                            How do I purchase Zer credits?
+                        </h3>
+                        <p class="text-gray-600 text-sm">You can purchase Zer credits from the Charge Zer page or directly from your dashboard. Multiple payment methods are accepted.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                            <i class="fas fa-question-circle text-blue-600"></i>
+                            Can I upgrade my account?
+                        </h3>
+                        <p class="text-gray-600 text-sm">Yes! You can upgrade your account at any time from your dashboard. Simply select the plan you want and use your Zer credits to upgrade.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                            <i class="fas fa-question-circle text-blue-600"></i>
+                            What payment methods do you accept?
+                        </h3>
+                        <p class="text-gray-600 text-sm">We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment gateway.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">
+                    Copyright @ 2025 <a href="#" class="text-blue-600 hover:text-blue-700 transition-colors font-semibold">lumen.tech</a>. All Rights Reserved.
+                </p>
+                <div class="flex items-center gap-4 text-sm">
+                    <a href="legal-notice.html" class="text-gray-600 hover:text-blue-600 transition-colors">Lumen Legal Notice</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="terms.html" class="text-gray-600 hover:text-blue-600 transition-colors">Lumen Terms & Condition</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="contact.html" class="text-gray-600 hover:text-blue-600 transition-colors">Contact Lumen</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/custom.js"></script>
+    <script>
+        // Contact Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                document.getElementById('success-message').classList.remove('hidden');
+                
+                // Reset form
+                this.reset();
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('success-message').classList.add('hidden');
+                }, 5000);
+                
+                // Scroll to success message
+                document.getElementById('success-message').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
