@@ -10,67 +10,67 @@
 </head>
 <body class="bg-gray-50">
     <!-- Header -->
-    <header class="bg-black sticky top-0 z-40">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
         <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <!-- Left Side: Logo -->
             <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
                <img src="assets/images/logo.png" alt="Lumen" class="w-8 h-8">
             </a>
             
-            <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
-            <div class="hidden md:flex items-center gap-0 bg-gray-800 rounded-full px-2 py-1">
-                <a href="index.html#pricing" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+            <!-- Right Side: Navigation Links in Light Grey Pill Container -->
+            <div class="hidden md:flex items-center gap-0 bg-gray-100 rounded-full px-2 py-1">
+                <a href="index.html#pricing" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
                     <i class="fas fa-tag text-xs"></i>
                     <span>Pricing</span>
                 </a>
-                <a href="charge-zer.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                <a href="charge-zer.html" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
                     <i class="fas fa-coins text-xs"></i>
                     <span>Charge Zer</span>
                 </a>
-                <a href="dashboard.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                <a href="dashboard.html" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
                     <i class="fas fa-arrow-up text-xs"></i>
                     <span>Upgrade account</span>
                 </a>
                 <!-- Vertical Separator -->
-                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <div class="w-px h-6 bg-gray-300 mx-1"></div>
                 <!-- Language Selector -->
                 <div class="relative">
-                    <button id="language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                    <button id="language-btn" class="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 px-3 py-2 rounded-full">
                         <i class="fas fa-globe text-sm"></i>
                         <span class="text-sm font-medium" id="current-lang">EN</span>
                         <i class="fas fa-chevron-down text-xs"></i>
                     </button>
                     
                     <!-- Language Dropdown -->
-                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-gray-800 rounded-xl shadow-2xl border border-gray-700 overflow-hidden z-50">
-                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="EN">
+                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden z-50">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700" data-lang="EN">
                             <div class="flex items-center justify-between">
                                 <span>English</span>
-                                <i class="fas fa-check text-blue-400 hidden" data-check="EN"></i>
+                                <i class="fas fa-check text-blue-600 hidden" data-check="EN"></i>
                             </div>
                         </a>
-                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="DE">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700" data-lang="DE">
                             <div class="flex items-center justify-between">
                                 <span>Deutsch</span>
-                                <i class="fas fa-check text-blue-400 hidden" data-check="DE"></i>
+                                <i class="fas fa-check text-blue-600 hidden" data-check="DE"></i>
                             </div>
                         </a>
-                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="FR">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700" data-lang="FR">
                             <div class="flex items-center justify-between">
                                 <span>Français</span>
-                                <i class="fas fa-check text-blue-400 hidden" data-check="FR"></i>
+                                <i class="fas fa-check text-blue-600 hidden" data-check="FR"></i>
                             </div>
                         </a>
-                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="ES">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700" data-lang="ES">
                             <div class="flex items-center justify-between">
                                 <span>Español</span>
-                                <i class="fas fa-check text-blue-400 hidden" data-check="ES"></i>
+                                <i class="fas fa-check text-blue-600 hidden" data-check="ES"></i>
                             </div>
                         </a>
                     </div>
                 </div>
                 <!-- Vertical Separator -->
-                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <div class="w-px h-6 bg-gray-300 mx-1"></div>
                 <!-- Login Button -->
                 <a href="login.html" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-sm font-bold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105">
                     Log in
@@ -78,7 +78,7 @@
             </div>
             
             <!-- Mobile Menu Button (Right Side) -->
-            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 transition-colors">
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-blue-600 transition-colors">
                 <i class="fas fa-bars text-xl"></i>
             </button>
         </nav>
@@ -86,166 +86,242 @@
 
     <!-- Terms & Conditions Content -->
     <section class="py-16 px-6">
-        <div class="max-w-4xl mx-auto">
-            <!-- Header -->
-            <div class="text-center mb-12">
-                <h1 class="text-4xl font-bold text-gray-900 mb-4">Terms & Conditions</h1>
-                <p class="text-gray-600">Last updated: January 2025</p>
-            </div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Main Content -->
+                <div class="lg:col-span-2">
+                    <!-- Header -->
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-4">Welcome to the Lumen Legal Center</h1>
+                        <p class="text-gray-700 leading-relaxed">
+                            Welcome to the Lumen Legal Center. This section provides you with a comprehensive overview of our guidelines, terms, and policies. We believe in transparency and want to ensure you have easy access to all the information you need to understand how we operate, protect your rights, and maintain a positive user experience. Please take a moment to review the documents below.
+                        </p>
+                    </div>
 
-            <!-- Content -->
-            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 space-y-8">
-                <!-- Introduction -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-file-contract text-blue-600"></i>
-                        Introduction
-                    </h2>
-                    <p class="text-gray-700 leading-relaxed">
-                        Welcome to Lumen. These Terms and Conditions ("Terms") govern your use of the Lumen Finance App and services provided by Lumen Technologies ("we," "us," or "our"). By accessing or using our services, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use our services.
-                    </p>
-                </div>
+                    <!-- Accordion List -->
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                        <!-- Accordion Item 1 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">About Lumen</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">Lumen is a comprehensive financial management platform designed to help individuals and businesses manage their finances effectively. Our mission is to make financial management simple, accessible, and secure for everyone.</p>
+                                    <p>We provide innovative tools and services that enable users to track expenses, manage budgets, analyze spending patterns, and make informed financial decisions.</p>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Acceptance of Terms -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-check-circle text-blue-600"></i>
-                        Acceptance of Terms
-                    </h2>
-                    <p class="text-gray-700 leading-relaxed mb-4">
-                        By creating an account, accessing, or using the Lumen platform, you acknowledge that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. These Terms constitute a legally binding agreement between you and Lumen Technologies.
-                    </p>
-                    <p class="text-gray-700 leading-relaxed">
-                        If you are using our services on behalf of an organization, you represent and warrant that you have the authority to bind that organization to these Terms, and "you" will refer to both you and the organization.
-                    </p>
-                </div>
+                        <!-- Accordion Item 2 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">Lumen General Terms and Conditions</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed space-y-3">
+                                    <p><strong>1. Acceptance of Terms:</strong> By accessing or using Lumen services, you agree to be bound by these Terms and Conditions.</p>
+                                    <p><strong>2. Account Registration:</strong> You must provide accurate, current, and complete information during registration and maintain the security of your account.</p>
+                                    <p><strong>3. Use of Services:</strong> You agree to use our services only for lawful purposes and in accordance with these Terms.</p>
+                                    <p><strong>4. Intellectual Property:</strong> All content on the Lumen platform is protected by copyright and other intellectual property laws.</p>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Account Registration -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-user-plus text-blue-600"></i>
-                        Account Registration
-                    </h2>
-                    <div class="space-y-3 text-gray-700">
-                        <p><strong>2.1 Account Creation:</strong> To use certain features of our services, you must create an account. You agree to provide accurate, current, and complete information during registration.</p>
-                        <p><strong>2.2 Account Security:</strong> You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
-                        <p><strong>2.3 Account Eligibility:</strong> You must be at least 18 years old to create an account. By creating an account, you represent that you meet this age requirement.</p>
-                        <p><strong>2.4 Account Termination:</strong> We reserve the right to suspend or terminate your account if you violate these Terms or engage in any fraudulent, abusive, or illegal activity.</p>
+                        <!-- Accordion Item 3 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">User Privacy on Lumen</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">We are committed to protecting your privacy. This policy explains how we collect, use, disclose, and safeguard your information when you use our platform.</p>
+                                    <p><strong>Data Collection:</strong> We collect information you provide directly, information collected automatically, and information from third parties.</p>
+                                    <p><strong>Data Usage:</strong> We use your information to provide, maintain, and improve our services, process transactions, and communicate with you.</p>
+                                    <p><strong>Data Security:</strong> We implement appropriate technical and organizational measures to protect your personal information.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 4 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">GTC Finance Section on Lumen</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">The Finance Section provides tools for managing your financial transactions, budgets, and financial goals.</p>
+                                    <p><strong>Transaction Management:</strong> Users can track income, expenses, and categorize transactions for better financial oversight.</p>
+                                    <p><strong>Budget Planning:</strong> Set and monitor budgets to achieve your financial objectives.</p>
+                                    <p><strong>Financial Reports:</strong> Access detailed reports and analytics to understand your spending patterns.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 5 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">GTC Analytics Section on Lumen</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">Our Analytics Section provides powerful insights into your financial data.</p>
+                                    <p><strong>Spending Analysis:</strong> Visualize your spending trends and identify areas for improvement.</p>
+                                    <p><strong>Income Tracking:</strong> Monitor your income sources and patterns over time.</p>
+                                    <p><strong>Goal Progress:</strong> Track your progress toward financial goals and milestones.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 6 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">GTC Wallet Section on Lumen</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">The Wallet Section allows you to manage your Zer credits and account balance.</p>
+                                    <p><strong>Zer Credits:</strong> Virtual currency used to access premium features and services.</p>
+                                    <p><strong>Balance Management:</strong> View and manage your account balance and transaction history.</p>
+                                    <p><strong>Purchase History:</strong> Access detailed records of all your purchases and transactions.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 7 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">GTC Lumen Ads & Campaigns</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">Our advertising and campaign policies govern how we display and manage promotional content.</p>
+                                    <p><strong>Ad Standards:</strong> All advertisements must comply with our content guidelines and policies.</p>
+                                    <p><strong>User Experience:</strong> We ensure ads do not interfere with the user experience or compromise platform functionality.</p>
+                                    <p><strong>Transparency:</strong> Clear labeling of sponsored content and advertisements.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 8 -->
+                        <div class="accordion-item border-b border-gray-200">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">GTC Payment Methods & Compensation</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">We accept various payment methods for purchasing Zer credits and premium services.</p>
+                                    <p><strong>Payment Methods:</strong> Credit cards, debit cards, PayPal, and bank transfers are accepted.</p>
+                                    <p><strong>Refund Policy:</strong> All purchases are final unless required by law. Please review our refund policy for details.</p>
+                                    <p><strong>Security:</strong> All transactions are processed securely using industry-standard encryption.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 9 -->
+                        <div class="accordion-item">
+                            <button class="accordion-btn w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors text-left">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-plus text-gray-600 text-sm"></i>
+                                    <span class="text-gray-900 font-medium">GTC - Child Protection & Safety Standards</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+                            </button>
+                            <div class="accordion-content hidden px-6 pb-4">
+                                <div class="pl-8 text-gray-700 leading-relaxed">
+                                    <p class="mb-4">We are committed to protecting children and ensuring a safe environment for all users.</p>
+                                    <p><strong>Age Restrictions:</strong> Users must be at least 18 years old to create an account and use our services.</p>
+                                    <p><strong>Content Moderation:</strong> We actively monitor and moderate content to prevent harmful material.</p>
+                                    <p><strong>Reporting:</strong> Users can report inappropriate content or behavior through our reporting system.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Use of Services -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-handshake text-blue-600"></i>
-                        Use of Services
-                    </h2>
-                    <div class="space-y-3 text-gray-700">
-                        <p><strong>3.1 Permitted Use:</strong> You may use our services for lawful purposes only and in accordance with these Terms. You agree not to use our services:</p>
-                        <ul class="list-disc list-inside ml-4 space-y-2">
-                            <li>In any way that violates any applicable law or regulation</li>
-                            <li>To transmit, or procure the sending of, any advertising or promotional material</li>
-                            <li>To impersonate or attempt to impersonate Lumen, a Lumen employee, another user, or any other person or entity</li>
-                            <li>In any way that infringes upon the rights of others</li>
-                        </ul>
-                        <p><strong>3.2 Prohibited Activities:</strong> You agree not to engage in any activity that interferes with or disrupts the services or servers and networks connected to the services.</p>
+                <!-- Right Sidebar -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- Project Information -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Project Information</h2>
+                        <div class="space-y-4">
+                            <!-- Category Card -->
+                            <div class="bg-white rounded-lg shadow-lg p-4 flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-folder text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-xs mb-1">Category:</p>
+                                    <p class="text-gray-900 font-semibold">IT Technology</p>
+                                </div>
+                            </div>
+
+                            <!-- Date Card -->
+                            <div class="bg-white rounded-lg shadow-lg p-4 flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-calendar text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-xs mb-1">Date:</p>
+                                    <p class="text-gray-900 font-semibold">20 Sep, 2023</p>
+                                </div>
+                            </div>
+
+                            <!-- Address Card -->
+                            <div class="bg-white rounded-lg shadow-lg p-4 flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-xs mb-1">Address:</p>
+                                    <p class="text-gray-900 font-semibold">55 Main Address, USA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Us CTA -->
+                    <div class="bg-gradient-to-br from-indigo-800 to-purple-900 rounded-2xl p-8 text-center">
+                        <p class="text-indigo-200 text-xs uppercase tracking-wider mb-2">CONTACT US NOW</p>
+                        <h3 class="text-2xl font-bold text-white mb-6">You Need Help?</h3>
+                        <a href="contact.html" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            GET A QUOTE
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
                     </div>
                 </div>
-
-                <!-- Zer Credits -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-coins text-blue-600"></i>
-                        Zer Credits
-                    </h2>
-                    <div class="space-y-3 text-gray-700">
-                        <p><strong>4.1 Virtual Currency:</strong> Zer is a virtual currency used within the Lumen platform. Zer credits can be purchased and used to access premium features and services.</p>
-                        <p><strong>4.2 Purchase and Refunds:</strong> All purchases of Zer credits are final and non-refundable, except as required by law. Zer credits have no cash value and cannot be exchanged for real currency.</p>
-                        <p><strong>4.3 Expiration:</strong> Zer credits do not expire unless otherwise stated. However, we reserve the right to modify this policy with reasonable notice.</p>
-                        <p><strong>4.4 Transfer Restrictions:</strong> Zer credits are non-transferable and cannot be sold, traded, or transferred to another account.</p>
-                    </div>
-                </div>
-
-                <!-- Payment Terms -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-credit-card text-blue-600"></i>
-                        Payment Terms
-                    </h2>
-                    <div class="space-y-3 text-gray-700">
-                        <p><strong>5.1 Payment Methods:</strong> We accept various payment methods as displayed on our payment page. You agree to provide current, complete, and accurate purchase and account information.</p>
-                        <p><strong>5.2 Pricing:</strong> All prices are displayed in USD unless otherwise stated. We reserve the right to change prices at any time, but changes will not affect orders already placed.</p>
-                        <p><strong>5.3 Billing:</strong> By providing a payment method, you authorize us to charge that payment method for all purchases made through your account.</p>
-                    </div>
-                </div>
-
-                <!-- Intellectual Property -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-copyright text-blue-600"></i>
-                        Intellectual Property
-                    </h2>
-                    <p class="text-gray-700 leading-relaxed">
-                        All content, features, and functionality of the Lumen platform, including but not limited to text, graphics, logos, icons, images, audio clips, digital downloads, data compilations, and software, are the exclusive property of Lumen Technologies and are protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.
-                    </p>
-                </div>
-
-                <!-- Privacy -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-user-shield text-blue-600"></i>
-                        Privacy
-                    </h2>
-                    <p class="text-gray-700 leading-relaxed">
-                        Your use of our services is also governed by our Privacy Policy. Please review our Privacy Policy to understand how we collect, use, and protect your personal information. By using our services, you consent to the collection and use of information in accordance with our Privacy Policy.
-                    </p>
-                </div>
-
-                <!-- Limitation of Liability -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-exclamation-triangle text-blue-600"></i>
-                        Limitation of Liability
-                    </h2>
-                    <p class="text-gray-700 leading-relaxed">
-                        To the fullest extent permitted by applicable law, Lumen Technologies shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your use of our services.
-                    </p>
-                </div>
-
-                <!-- Changes to Terms -->
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                        <i class="fas fa-edit text-blue-600"></i>
-                        Changes to Terms
-                    </h2>
-                    <p class="text-gray-700 leading-relaxed">
-                        We reserve the right to modify these Terms at any time. We will notify users of any material changes by posting the new Terms on this page and updating the "Last updated" date. Your continued use of our services after such modifications constitutes your acceptance of the modified Terms.
-                    </p>
-                </div>
-
-                <!-- Contact Information -->
-                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
-                    <h3 class="text-lg font-bold text-gray-900 mb-2">Questions about these Terms?</h3>
-                    <p class="text-gray-700 mb-4">
-                        If you have any questions about these Terms & Conditions, please contact us at:
-                    </p>
-                    <div class="flex items-center gap-2 text-blue-600 mb-2">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:support@lumen.tech" class="hover:underline">support@lumen.tech</a>
-                    </div>
-                    <div class="flex items-center gap-2 text-blue-600">
-                        <i class="fas fa-phone"></i>
-                        <span>[Your Support Phone Number]</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Back Button -->
-            <div class="mt-8 text-center">
-                <a href="index.html" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold">
-                    <i class="fas fa-arrow-left"></i>
-                    Back to Home
-                </a>
             </div>
         </div>
     </section>
@@ -269,5 +345,61 @@
     </footer>
 
     <script src="assets/js/custom.js"></script>
+    <script>
+        // Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionButtons = document.querySelectorAll('.accordion-btn');
+            
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('.fa-plus, .fa-minus');
+                    const chevron = this.querySelector('.fa-chevron-right, .fa-chevron-down');
+                    
+                    // Close all other accordions
+                    accordionButtons.forEach(otherButton => {
+                        if (otherButton !== this) {
+                            const otherContent = otherButton.nextElementSibling;
+                            const otherIcon = otherButton.querySelector('.fa-plus, .fa-minus');
+                            const otherChevron = otherButton.querySelector('.fa-chevron-right, .fa-chevron-down');
+                            
+                            otherContent.classList.add('hidden');
+                            if (otherIcon) {
+                                otherIcon.classList.remove('fa-minus');
+                                otherIcon.classList.add('fa-plus');
+                            }
+                            if (otherChevron) {
+                                otherChevron.classList.remove('fa-chevron-down');
+                                otherChevron.classList.add('fa-chevron-right');
+                            }
+                        }
+                    });
+                    
+                    // Toggle current accordion
+                    if (content.classList.contains('hidden')) {
+                        content.classList.remove('hidden');
+                        if (icon) {
+                            icon.classList.remove('fa-plus');
+                            icon.classList.add('fa-minus');
+                        }
+                        if (chevron) {
+                            chevron.classList.remove('fa-chevron-right');
+                            chevron.classList.add('fa-chevron-down');
+                        }
+                    } else {
+                        content.classList.add('hidden');
+                        if (icon) {
+                            icon.classList.remove('fa-minus');
+                            icon.classList.add('fa-plus');
+                        }
+                        if (chevron) {
+                            chevron.classList.remove('fa-chevron-down');
+                            chevron.classList.add('fa-chevron-right');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
