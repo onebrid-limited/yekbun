@@ -14,7 +14,7 @@
         <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <!-- Left Side: Logo -->
             <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
-               <img src="assets/images/logo.svg" alt="Lumen" class="w-16 h-16">
+               <img src="assets/images/logo.png" alt="Lumen" class="w-8 h-8">
             </a>
             
             <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
@@ -73,6 +73,14 @@
                         </a>
                     </div>
                 </div>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Cart Button -->
+                <button onclick="showCart()" class="relative flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                    <i class="fas fa-shopping-cart text-sm"></i>
+                    <span class="text-sm font-medium">Cart</span>
+                    <span id="header-cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
                 <!-- Vertical Separator -->
                 <div class="w-px h-6 bg-gray-600 mx-1"></div>
                 <!-- User Info -->
@@ -417,6 +425,15 @@
             document.getElementById('current-account-type').textContent = userData.accountType;
             document.getElementById('account-type').textContent = userData.accountType + ' Plan';
             document.getElementById('cart-count').textContent = userData.cart.length;
+            const headerCartCount = document.getElementById('header-cart-count');
+            if (headerCartCount) {
+                headerCartCount.textContent = userData.cart.length;
+                if (userData.cart.length === 0) {
+                    headerCartCount.classList.add('hidden');
+                } else {
+                    headerCartCount.classList.remove('hidden');
+                }
+            }
             document.getElementById('subscription-status').innerHTML = userData.subscriptionActive 
                 ? '<i class="fas fa-check-circle"></i> Active' 
                 : '<i class="fas fa-pause-circle"></i> Inactive';
@@ -499,22 +516,12 @@
         
         // Checkout
         function checkout() {
-            const total = userData.cart.reduce((sum, item) => sum + item.price, 0);
-            if (userData.balance < total) {
-                showAlert('error', 'Insufficient balance. Please purchase more Zer credits.');
+            if (userData.cart.length === 0) {
+                showAlert('error', 'Your cart is empty');
                 return;
             }
-            
-            userData.balance += userData.cart.reduce((sum, item) => {
-                const zerAmount = parseInt(item.item);
-                return sum + zerAmount;
-            }, 0);
-            
-            userData.cart = [];
-            localStorage.setItem('userData', JSON.stringify(userData));
-            updateUI();
-            closeCart();
-            showAlert('success', 'Purchase completed successfully!');
+            // Redirect to checkout page
+            window.location.href = 'checkout.html';
         }
         
         // Toggle Subscription

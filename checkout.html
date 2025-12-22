@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Lumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-black sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Left Side: Logo -->
+            <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+               <img src="assets/images/logo.png" alt="Lumen" class="w-8 h-8">
+            </a>
+            
+            <!-- Right Side: Navigation Links in Dark Grey Pill Container -->
+            <div class="hidden md:flex items-center gap-0 bg-gray-800 rounded-full px-2 py-1">
+                <a href="index.html#pricing" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-tag text-xs"></i>
+                    <span>Pricing</span>
+                </a>
+                <a href="charge-zer.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-coins text-xs"></i>
+                    <span>Charge Zer</span>
+                </a>
+                <a href="dashboard.html" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-up text-xs"></i>
+                    <span>Upgrade account</span>
+                </a>
+                <a href="index.html#contact" class="flex items-center gap-2 text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-envelope text-xs"></i>
+                    <span>Contact us</span>
+                </a>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="language-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                        <i class="fas fa-globe text-sm"></i>
+                        <span class="text-sm font-medium" id="current-lang">EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    
+                    <!-- Language Dropdown -->
+                    <div id="language-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-gray-800 rounded-xl shadow-2xl border border-gray-700 overflow-hidden z-50">
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="EN">
+                            <div class="flex items-center justify-between">
+                                <span>English</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="EN"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="DE">
+                            <div class="flex items-center justify-between">
+                                <span>Deutsch</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="DE"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="FR">
+                            <div class="flex items-center justify-between">
+                                <span>Français</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="FR"></i>
+                            </div>
+                        </a>
+                        <a href="#" class="language-option block px-4 py-3 hover:bg-gray-700 transition-colors text-sm font-medium text-white" data-lang="ES">
+                            <div class="flex items-center justify-between">
+                                <span>Español</span>
+                                <i class="fas fa-check text-blue-400 hidden" data-check="ES"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Cart Button -->
+                <a href="dashboard.html" class="relative flex items-center gap-2 text-white hover:text-blue-400 transition-colors duration-300 px-3 py-2 rounded-full">
+                    <i class="fas fa-shopping-cart text-sm"></i>
+                    <span class="text-sm font-medium">Cart</span>
+                </a>
+                <!-- Vertical Separator -->
+                <div class="w-px h-6 bg-gray-600 mx-1"></div>
+                <!-- Back to Dashboard -->
+                <a href="dashboard.html" class="text-white hover:text-blue-400 text-sm font-medium transition-colors duration-300 px-4 py-2 rounded-full">
+                    <i class="fas fa-arrow-left text-xs"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button (Right Side) -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-blue-400 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="py-12 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Checkout</h1>
+                <p class="text-gray-600">Review your order and proceed to payment</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Order Summary -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Cart Items -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Order Items</h2>
+                        <div id="checkout-items" class="space-y-4">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Shipping Information</h2>
+                        <form id="shipping-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">First Name</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                                <input type="email" id="checkout-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Address</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">City</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">State</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">ZIP Code</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 sticky top-24">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">$0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Tax</span>
+                                <span id="checkout-tax">$0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Shipping</span>
+                                <span class="text-green-600">Free</span>
+                            </div>
+                            <div class="border-t border-gray-200 pt-3">
+                                <div class="flex justify-between text-lg font-bold text-gray-900">
+                                    <span>Total</span>
+                                    <span id="checkout-total">$0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="proceedToPayment()" class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Proceed to Payment
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+
+                        <div class="mt-4 text-center">
+                            <a href="dashboard.html" class="text-gray-600 hover:text-gray-900 text-sm inline-flex items-center gap-2">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="assets/js/custom.js"></script>
+    <script>
+        // Check if user is logged in
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        if (!isLoggedIn) {
+            window.location.href = 'login.html';
+        }
+
+        // Load cart from localStorage
+        let userData = {
+            cart: []
+        };
+        
+        const savedData = localStorage.getItem('userData');
+        if (savedData) {
+            userData = JSON.parse(savedData);
+        }
+
+        // Get user email
+        const userEmail = sessionStorage.getItem('userEmail') || '';
+        if (userEmail) {
+            document.getElementById('checkout-email').value = userEmail;
+        }
+
+        // Display cart items
+        function displayCartItems() {
+            const checkoutItems = document.getElementById('checkout-items');
+            const subtotalEl = document.getElementById('checkout-subtotal');
+            const taxEl = document.getElementById('checkout-tax');
+            const totalEl = document.getElementById('checkout-total');
+
+            if (userData.cart.length === 0) {
+                checkoutItems.innerHTML = '<p class="text-center text-gray-500 py-8">Your cart is empty</p>';
+                subtotalEl.textContent = '$0';
+                taxEl.textContent = '$0';
+                totalEl.textContent = '$0';
+                return;
+            }
+
+            checkoutItems.innerHTML = userData.cart.map((item, index) => `
+                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-coins text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">${item.item}</h3>
+                            <p class="text-gray-600 text-sm">Zer Credits</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-gray-900">$${item.price}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = userData.cart.reduce((sum, item) => sum + item.price, 0);
+            const tax = subtotal * 0.1; // 10% tax
+            const total = subtotal + tax;
+
+            subtotalEl.textContent = '$' + subtotal.toFixed(2);
+            taxEl.textContent = '$' + tax.toFixed(2);
+            totalEl.textContent = '$' + total.toFixed(2);
+        }
+
+        // Proceed to Payment
+        function proceedToPayment() {
+            const form = document.getElementById('shipping-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            if (userData.cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+
+            // Store checkout data
+            const checkoutData = {
+                items: userData.cart,
+                shipping: {
+                    firstName: form.querySelector('input[type="text"]').value,
+                    lastName: form.querySelectorAll('input[type="text"]')[1].value,
+                    email: document.getElementById('checkout-email').value,
+                    phone: form.querySelector('input[type="tel"]').value,
+                    address: form.querySelectorAll('input[type="text"]')[2].value,
+                    city: form.querySelectorAll('input[type="text"]')[3].value,
+                    state: form.querySelectorAll('input[type="text"]')[4].value,
+                    zip: form.querySelectorAll('input[type="text"]')[5].value
+                },
+                subtotal: userData.cart.reduce((sum, item) => sum + item.price, 0),
+                tax: userData.cart.reduce((sum, item) => sum + item.price, 0) * 0.1,
+                total: userData.cart.reduce((sum, item) => sum + item.price, 0) * 1.1
+            };
+
+            sessionStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+            
+            // Redirect to payment page
+            window.location.href = 'payment.html';
+        }
+
+        // Initialize
+        displayCartItems();
+    </script>
+</body>
+</html>
